@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Generates JYXxXYXxX's Cyberpunk 2077 Breach-Protocol 1,134-commit interactive
-Pac-Grid SVGs (assets/contrib-dark.svg & assets/contrib-light.svg).
+Generates JYXxXYXxX's Cyber-Prism Neon-Aurora 1,134-commit interactive Pac-Grid SVGs
+(assets/contrib-dark.svg & assets/contrib-light.svg).
 """
 import json
 import math
@@ -51,7 +51,7 @@ def fetch_calendar(username: str) -> dict:
             headers={
                 "Authorization": f"Bearer {token}",
                 "Content-Type": "application/json",
-                "User-Agent": "JYXxXYXxX-Cyber-PacGrid",
+                "User-Agent": "JYXxXYXxX-CyberPrism-PacGrid",
             },
         )
         with urllib.request.urlopen(req, timeout=20) as resp:
@@ -78,22 +78,19 @@ def build_contrib_svg(calendar: dict, dark: bool) -> str:
     dur = 30.0
     EAT_END_K = 0.87
 
-    card_bg = "#0e131e" if dark else "#f8fafc"
-    card_bd = "#1e2a3d" if dark else "#cbd5e1"
-    muted = "#7d8590" if dark else "#475569"
-    ink = "#f8fafc" if dark else "#0f172a"
-    yellow = "#fcee0a" if dark else "#eab308"
-    cyan = "#00f0ff" if dark else "#0284c7"
-    crimson = "#ff0055" if dark else "#e11d48"
-    empty_fill = "#151d2e" if dark else "#e9eef5"
-    empty_stroke = "#1e2a40" if dark else "#dce3ec"
+    card_bg = "#111622" if dark else "#f8fafc"
+    card_bd = "#222a3a" if dark else "#e2e8f0"
+    muted = "#7d8590" if dark else "#64748b"
+    ink = "#e6edf3" if dark else "#0f172a"
+    empty_fill = "#182030" if dark else "#e9eef5"
+    empty_stroke = "#1f2a3f" if dark else "#dce3ec"
     mouth_cut = card_bg
 
-    # Iconic Cyberpunk 2077 4-level Neon Breach Scale!
-    cp_scale = (
-        {1: "#13425c", 2: "#00d9ff", 3: "#fcee0a", 4: "#ff0055"}
+    # Exact beloved PRISM Cyber-Aurora Palette (Teal -> Cyan -> Acid Lime -> Hot Coral)
+    aurora_scale = (
+        {1: "#114b5f", 2: "#06b6d4", 3: "#a3e635", 4: "#ff3e8a"}
         if dark
-        else {1: "#bae6fd", 2: "#0284c7", 3: "#ca8a04", 4: "#e11d48"}
+        else {1: "#99f6e4", 2: "#06b6d4", 3: "#65a30d", 4: "#e11d48"}
     )
 
     valid_days = set()
@@ -186,7 +183,7 @@ def build_contrib_svg(calendar: dict, dark: bool) -> str:
             if (c, r) in valid_days:
                 x, y = ox + c * step, oy + r * step
                 empty_rects.append(
-                    f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="1.4" fill="{empty_fill}" stroke="{empty_stroke}" stroke-width="0.6"/>'
+                    f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="2.4" fill="{empty_fill}" stroke="{empty_stroke}" stroke-width="0.6"/>'
                 )
 
     active_rects = []
@@ -194,7 +191,7 @@ def build_contrib_svg(calendar: dict, dark: bool) -> str:
     for (c, r), lvl in sorted(active_cells.items()):
         x, y = ox + c * step, oy + r * step
         cx, cy = cell_center(c, r)
-        fill = cp_scale[lvl]
+        fill = aurora_scale[lvl]
         step_idx = eat_step_index.get((c, r), total_steps)
         k_eat = (step_idx / total_steps) * EAT_END_K
         k_pre = max(0.0001, k_eat - 0.0025)
@@ -203,7 +200,7 @@ def build_contrib_svg(calendar: dict, dark: bool) -> str:
         k_back = min(0.996, k_laser + 0.010)
 
         active_rects.append(
-            f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="1.4" fill="{fill}">'
+            f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="2.4" fill="{fill}">'
             f'<animate attributeName="opacity" values="1;1;0;0;1;1" '
             f'keyTimes="0;{k_pre:.4f};{k_gone:.4f};{k_laser:.4f};{k_back:.4f};1" '
             f'dur="{dur}s" repeatCount="indefinite"/></rect>'
@@ -213,13 +210,10 @@ def build_contrib_svg(calendar: dict, dark: bool) -> str:
             k_s1 = min(0.898, k_eat + 0.010)
             k_s2 = min(0.903, k_eat + 0.028)
             sparks.append(
-                f'<rect x="{cx-4:.1f}" y="{cy-4:.1f}" width="8" height="8" fill="none" stroke="{fill}" stroke-width="1.8" opacity="0">'
+                f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="4" fill="none" stroke="{fill}" stroke-width="1.8" opacity="0">'
                 f'<animate attributeName="opacity" values="0;0;0.95;0;0" keyTimes="0;{k_pre:.4f};{k_s1:.4f};{k_s2:.4f};1" dur="{dur}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="width" values="8;8;24;28;28" keyTimes="0;{k_pre:.4f};{k_s1:.4f};{k_s2:.4f};1" dur="{dur}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="height" values="8;8;24;28;28" keyTimes="0;{k_pre:.4f};{k_s1:.4f};{k_s2:.4f};1" dur="{dur}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="x" values="{cx-4:.1f};{cx-4:.1f};{cx-12:.1f};{cx-14:.1f};{cx-14:.1f}" keyTimes="0;{k_pre:.4f};{k_s1:.4f};{k_s2:.4f};1" dur="{dur}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="y" values="{cy-4:.1f};{cy-4:.1f};{cy-12:.1f};{cy-14:.1f};{cy-14:.1f}" keyTimes="0;{k_pre:.4f};{k_s1:.4f};{k_s2:.4f};1" dur="{dur}s" repeatCount="indefinite"/>'
-                f'</rect>'
+                f'<animate attributeName="r" values="3;3;13;16;16" keyTimes="0;{k_pre:.4f};{k_s1:.4f};{k_s2:.4f};1" dur="{dur}s" repeatCount="indefinite"/>'
+                f'</circle>'
             )
 
     def ghost_svg(color: str, kp: str, appear_k: str) -> str:
@@ -237,42 +231,52 @@ def build_contrib_svg(calendar: dict, dark: bool) -> str:
     grid_h = 7 * step
     mono = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 178" width="880" height="178">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 176" width="880" height="176">
   <defs>
-    <linearGradient id="breachLaser" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{crimson}" stop-opacity="0"/>
-      <stop offset="65%" stop-color="{crimson}" stop-opacity="0.38"/>
-      <stop offset="100%" stop-color="{yellow}" stop-opacity="0.95"/>
+    <linearGradient id="laserGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="70%" stop-color="#a855f7" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="topHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#ff3e8a" stop-opacity="0"/>
     </linearGradient>
   </defs>
 
-  <!-- Chamfered Cyberpunk Breach-Protocol Frame (x=26..854) -->
-  <polygon points="26,4 838,4 854,20 854,174 42,174 26,158" fill="{card_bg}" stroke="{card_bd}" stroke-width="1.3"/>
-  <!-- Top-left Cyber-Yellow Notched Tab -->
-  <polygon points="26,4 236,4 224,28 26,28" fill="{yellow}"/>
-  <text x="38" y="20" fill="#090b10" font-family="{mono}" font-size="11" font-weight="900" letter-spacing="1.1">04 // BREACH_MATRIX</text>
-  <text x="242" y="20" fill="{cyan}" font-family="{mono}" font-size="11" font-weight="800">{display_total:,} COMMITS [365D]</text>
-
-  <!-- Cyberpunk 4-Color Legend -->
-  <g transform="translate(656, 12)" font-family="{mono}" font-size="10.5" fill="{muted}">
-    <text x="0" y="9">LOW</text>
-    <rect x="28" y="0" width="10" height="10" rx="1.4" fill="{empty_fill}" stroke="{empty_stroke}" stroke-width="0.6"/>
-    <rect x="42" y="0" width="10" height="10" rx="1.4" fill="{cp_scale[1]}"/>
-    <rect x="56" y="0" width="10" height="10" rx="1.4" fill="{cp_scale[2]}"/>
-    <rect x="70" y="0" width="10" height="10" rx="1.4" fill="{cp_scale[3]}"/>
-    <rect x="84" y="0" width="10" height="10" rx="1.4" fill="{cp_scale[4]}"/>
-    <text x="102" y="9" fill="{crimson}" font-weight="700">PEAK</text>
+  <!-- Micro-Chamfered Dark-Glass Telemetry Frame matching Bento strip (x=26..854) -->
+  <polygon points="36,4 844,4 854,14 854,162 844,172 36,172 26,162 26,14" fill="{card_bg}" stroke="{card_bd}" stroke-width="1.2"/>
+  <line x1="60" y1="5" x2="820" y2="5" stroke="url(#topHighlight)" stroke-width="1.4"/>
+  <!-- Corner accent brackets -->
+  <g fill="none" stroke-width="1.5" stroke-linecap="square">
+    <path d="M 26,24 L 26,14 L 36,4 L 46,4" stroke="#38bdf8"/>
+    <path d="M 834,4 L 844,4 L 854,14 L 854,24" stroke="#ff3e8a"/>
+    <path d="M 26,152 L 26,162 L 36,172 L 46,172" stroke="#a855f7"/>
+    <path d="M 834,172 L 844,172 L 854,162 L 854,152" stroke="#a3e635"/>
   </g>
 
-  <!-- 53 x 7 Real Contribution Grid -->
+  <circle cx="48" cy="27" r="3.5" fill="#ff3e8a"/>
+  <text x="60" y="31" fill="{muted}" font-family="{mono}" font-size="11" font-weight="700" letter-spacing="1.2">04 // NEON_PAC_TELEMETRY</text>
+  <text x="265" y="31" fill="{ink}" font-family="{mono}" font-size="11" font-weight="700">·  {display_total:,} COMMITS</text>
+
+  <g transform="translate(658, 21)" font-family="{mono}" font-size="10.5" fill="{muted}">
+    <text x="0" y="9">Less</text>
+    <rect x="34" y="0" width="10" height="10" rx="2.2" fill="{empty_fill}" stroke="{empty_stroke}" stroke-width="0.6"/>
+    <rect x="48" y="0" width="10" height="10" rx="2.2" fill="{aurora_scale[1]}"/>
+    <rect x="62" y="0" width="10" height="10" rx="2.2" fill="{aurora_scale[2]}"/>
+    <rect x="76" y="0" width="10" height="10" rx="2.2" fill="{aurora_scale[3]}"/>
+    <rect x="90" y="0" width="10" height="10" rx="2.2" fill="{aurora_scale[4]}"/>
+    <text x="108" y="9">Peak</text>
+  </g>
+
   <g>{''.join(empty_rects)}</g>
   <g>{''.join(active_rects)}</g>
   <g>{''.join(sparks)}</g>
 
-  <!-- Cyber-Yellow Pac-Man -->
   <g>
     <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;{EAT_END_K:.2f};0.895;0.988;1" dur="{dur}s" repeatCount="indefinite"/>
-    <circle r="7.4" fill="#fcee0a"/>
+    <circle r="7.4" fill="#FACC15"/>
     <polygon points="0,0 8.5,-5.2 8.5,5.2" fill="{mouth_cut}">
       <animate attributeName="points" values="0,0 8.5,-5.5 8.5,5.5; 0,0 8.5,-0.5 8.5,0.5; 0,0 8.5,-5.5 8.5,5.5" dur="0.34s" repeatCount="indefinite"/>
     </polygon>
@@ -280,17 +284,15 @@ def build_contrib_svg(calendar: dict, dark: bool) -> str:
       keyPoints="{kp_pac}" keyTimes="{kt_all}" path="{motion_path}"/>
   </g>
 
-  <!-- 3 High-Contrast Night City Ghosts -->
-  {ghost_svg("#ff0055", kp_g1, "0.020")}
-  {ghost_svg("#00f0ff", kp_g2, "0.040")}
-  {ghost_svg("#b026ff", kp_g3, "0.060")}
+  {ghost_svg("#FF4D6D", kp_g1, "0.020")}
+  {ghost_svg("#38BDF8", kp_g2, "0.040")}
+  {ghost_svg("#C084FC", kp_g3, "0.060")}
 
-  <!-- Cyberpunk Crimson/Yellow Breach Laser Sweep (k=0.905..0.98) -->
   <g opacity="0">
     <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.898;0.905;0.980;0.992" dur="{dur}s" repeatCount="indefinite"/>
     <g>
-      <rect x="-26" y="{oy - 4}" width="28" height="{grid_h + 6:.1f}" fill="url(#breachLaser)"/>
-      <line x1="2" y1="{oy - 5}" x2="2" y2="{oy + grid_h + 3:.1f}" stroke="{yellow}" stroke-width="2.2"/>
+      <rect x="-26" y="{oy - 4}" width="28" height="{grid_h + 6:.1f}" fill="url(#laserGrad)"/>
+      <line x1="2" y1="{oy - 5}" x2="2" y2="{oy + grid_h + 3:.1f}" stroke="#38bdf8" stroke-width="2"/>
       <animateTransform attributeName="transform" type="translate"
         values="{ox}; {ox}; {ox + grid_w:.1f}; {ox + grid_w:.1f}"
         keyTimes="0; 0.905; 0.980; 1" dur="{dur}s" repeatCount="indefinite"/>

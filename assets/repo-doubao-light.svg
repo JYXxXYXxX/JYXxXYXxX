@@ -1,13 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 198 70" width="198" height="70">
-  <!-- Cyberpunk 2077 Notched Data-Shard Silhouette -->
-  <polygon points="1,1 182,1 197,16 197,69 12,69 1,58" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
-  <polygon points="1,1 12,1 12,58 1,58" fill="#fcee0a"/>
-  <!-- Gold IC Connector Pins on bottom-left edge -->
-  <rect x="20" y="65" width="8" height="4" fill="#ca8a04"/>
-  <rect x="31" y="65" width="8" height="4" fill="#ca8a04"/>
-  <rect x="42" y="65" width="8" height="4" fill="#ca8a04"/>
-  <text x="22" y="17" fill="#fcee0a" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="900" letter-spacing="1">SHARD_02</text>
-  <text x="184" y="19" fill="#fcee0a" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="900" text-anchor="end">↗</text>
-  <text x="22" y="38" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="800">doubao-bili</text>
-  <text x="22" y="55" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">Quota &amp; scan-login</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 198 66" width="198" height="66">
+  <polygon points="8,1 190,1 197,8 197,58 190,65 8,65 1,58 1,8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.15"/>
+  <rect x="11" y="13" width="3.2" height="40" fill="#a855f7"/>
+  <text x="24" y="29" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.8" font-weight="700">doubao-bili</text>
+  <text x="24" y="48" fill="#64748b" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">Quota &amp; scan-login</text>
+  <text x="184" y="27" fill="#a855f7" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" text-anchor="end">↗</text>
+  <text x="184" y="54" fill="#64748b" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9" opacity="0.6" text-anchor="end">#02</text>
 </svg>
