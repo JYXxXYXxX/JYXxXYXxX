@@ -1,4 +1,4 @@
-name: Generate Pac-Man Contribution Grid
+name: Update Neon Pac-Grid Telemetry
 
 on:
   schedule:
@@ -8,30 +8,30 @@ on:
     branches:
       - main
     paths:
-      - "scripts/generate_pacman_contrib.py"
-      - ".github/workflows/pacman.yml"
+      - "scripts/generate_neon_pacgrid.py"
+      - ".github/workflows/neon-pacgrid.yml"
 
 permissions:
   contents: write
 
 jobs:
-  generate:
+  update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build dark & light Pac-Man contribution SVGs
+      - name: Generate Neon Aurora Pac-Grid SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
-        run: python3 scripts/generate_pacman_contrib.py
+        run: python3 scripts/generate_neon_pacgrid.py
 
-      - name: Commit updated contribution SVGs
+      - name: Commit updated telemetry SVGs
         run: |
           if [ -n "$(git status --porcelain assets/contrib-dark.svg assets/contrib-light.svg)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add assets/contrib-dark.svg assets/contrib-light.svg
-            git commit -m "chore(telemetry): update pac-man contribution grid"
+            git commit -m "chore(telemetry): refresh neon pac-grid"
             git push
           fi

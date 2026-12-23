@@ -1,78 +1,30 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
-  <img alt="JYXXXYXXX.SYS — boot sequence" src="./assets/hero-light.svg" width="880">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
+  <img alt="JYXxXYXxX — Mirror Prism Archive" src="./assets/banner-light.svg" width="880">
 </picture>
 
-<br /><br />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-dark.svg">
+  <img alt="Operator Profile, Live Proxy Bus, Focus Matrix" src="./assets/bento-light.svg" width="880">
+</picture>
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=VT323&weight=400&size=30&duration=2800&pause=900&color=58A6FF&center=true&vCenter=true&width=760&height=54&lines=intercept+%2F+compress+%2F+rebuild;AI+agent+harness+x+protocol+bridge;the+code+speaks%2C+not+the+resume)](https://github.com/JYXxXYXxX)
-
-</div>
-
-<br />
-
-```console
-jyx@localhost:~$ whoami
-
-  ID .............. JYXxXYXxX
-  DOMAIN .......... AI agent harness × protocol engineering
-  MODE ............ intercept → compress → ship
-  BIO ............. [ REDACTED ]
-  LOCATION ........ 127.0.0.1
-  STATUS .......... online // building
-```
-
-<br />
-
-## `~/stack` &nbsp;// &nbsp;loaded modules
-
-<div align="center">
-
-<img src="./assets/stack.svg" height="48" alt="Python, C, C++, Rust, Go, TS, Linux, Bash, Docker, Git" />
-
-</div>
-
-<div align="center">
-
-`AI agent harness` &nbsp;·&nbsp; `session tunneling` &nbsp;·&nbsp; `context compression` &nbsp;·&nbsp; `low-level systems` &nbsp;·&nbsp; `automation`
-
-</div>
-
-<br />
-
-## `~/telemetry`
-
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/dock-dark.svg">
+  <img alt="Tech Stack Dock — Python, C, C++, Rust, Go, TS, Linux, Bash, Docker, Git" src="./assets/dock-light.svg" width="880">
+</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-dark.svg">
-  <img alt="contribution pac-man" src="./assets/contrib-light.svg" width="880">
+  <img alt="1,134-Commit Neon Pac-Grid Telemetry" src="./assets/contrib-light.svg" width="880">
 </picture>
 
-</div>
-
-<br />
-
-## `~/signal`
-
-<div align="center">
-
-[![workbuddy-bridge](https://img.shields.io/badge/workbuddy--bridge-context%20tunnel-58A6FF?style=flat-square&labelColor=0d1117&logo=github&logoColor=58A6FF)](https://github.com/JYXxXYXxX/dsh-workbuddy-bili-bridge)
-[![doubao-bili](https://img.shields.io/badge/doubao--bili-quota%20session-A855F7?style=flat-square&labelColor=0d1117&logo=github&logoColor=A855F7)](https://github.com/JYXxXYXxX/dsh-connect-doubao-bili)
-[![trae-bili](https://img.shields.io/badge/trae--bili-credential%20pool-39D353?style=flat-square&labelColor=0d1117&logo=github&logoColor=39D353)](https://github.com/JYXxXYXxX/dsh-connect-trae-bili)
-[![qoder-bili](https://img.shields.io/badge/qoder--bili-harness%20proxy-FF5C8A?style=flat-square&labelColor=0d1117&logo=github&logoColor=FF5C8A)](https://github.com/JYXxXYXxX/dsh-connect-qoder-bili)
-
-</div>
-
-<br />
-
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg">
-  <img src="./assets/footer-light.svg" width="880" alt="IDENTITY: [REDACTED] // EMOJI: NONE // TUNNEL: 127.0.0.1" />
-</picture>
+<p align="center">
+  <a href="https://github.com/JYXxXYXxX/dsh-workbuddy-bili-bridge"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/repo-workbuddy-dark.svg"><img src="./assets/repo-workbuddy-light.svg" width="192" alt="workbuddy-bridge"></picture></a>&nbsp;
+  <a href="https://github.com/JYXxXYXxX/dsh-connect-doubao-bili"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/repo-doubao-dark.svg"><img src="./assets/repo-doubao-light.svg" width="192" alt="doubao-bili"></picture></a>&nbsp;
+  <a href="https://github.com/JYXxXYXxX/dsh-connect-trae-bili"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/repo-trae-dark.svg"><img src="./assets/repo-trae-light.svg" width="192" alt="trae-bili"></picture></a>&nbsp;
+  <a href="https://github.com/JYXxXYXxX/dsh-connect-qoder-bili"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/repo-qoder-dark.svg"><img src="./assets/repo-qoder-light.svg" width="192" alt="qoder-bili"></picture></a>
+</p>
 
 </div>
