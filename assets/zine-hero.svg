@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 392" width="880" height="392" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">
+  <defs>
+    <pattern id="risoPaper" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#f3efe6"/>
+      <circle cx="2" cy="2" r="0.85" fill="#111111" opacity="0.08"/>
+      <circle cx="7" cy="7" r="0.65" fill="#0038ff" opacity="0.05"/>
+    </pattern>
+    <clipPath id="censorClip">
+      <rect x="242" y="294" width="150" height="17"/>
+    </clipPath>
+  </defs>
+
+  <rect width="880" height="392" fill="url(#risoPaper)"/>
+
+  <!-- Print Registration Marks (Corners) -->
+  <g stroke="#111111" stroke-width="1.2" fill="none" opacity="0.55">
+    <circle cx="10" cy="10" r="4"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="10" y1="3" x2="10" y2="17"/>
+    <circle cx="870" cy="10" r="4"/><line x1="863" y1="10" x2="877" y2="10"/><line x1="870" y1="3" x2="870" y2="17"/>
+  </g>
+
+  <!-- Outer Zine Print Frame -->
+  <rect x="16" y="16" width="848" height="366" fill="none" stroke="#111111" stroke-width="3.5"/>
+  <line x1="16" y1="62" x2="864" y2="62" stroke="#111111" stroke-width="3.5"/>
+
+  <!-- Top Masthead Bar -->
+  <rect x="16" y="16" width="214" height="46" fill="#111111"/>
+  <text x="123" y="45" fill="#c8ff00" font-size="16" font-weight="900" text-anchor="middle" letter-spacing="2">VOL.01 // ZINE</text>
+  <text x="248" y="44" fill="#111111" font-size="13.5" font-weight="900" letter-spacing="0.8">DECLASSIFIED DOSSIER — LOCALHOST UNDERGROUND</text>
+  <rect x="722" y="25" width="128" height="28" fill="#ff2a6d" stroke="#111111" stroke-width="2.2"/>
+  <text x="786" y="44" fill="#ffffff" font-size="12.5" font-weight="900" text-anchor="middle" letter-spacing="1">ZERO EMOJI</text>
+
+  <!-- GIANT SWISS BRUTALIST COLLAGE HEADLINE -->
+  <g transform="translate(38, 84)">
+    <!-- Acid Lime Highlighter Slash -->
+    <polygon points="0,56 544,38 552,96 6,112" fill="#c8ff00"/>
+    <!-- Misregistered Risograph Ink Layers: Hot Pink + Klein Blue + Ink Black -->
+    <text x="9" y="95" fill="#ff2a6d" font-size="82" font-weight="900" letter-spacing="3" opacity="0.75">JYXxXYXxX</text>
+    <text x="5" y="91" fill="#0038ff" font-size="82" font-weight="900" letter-spacing="3">JYXxXYXxX</text>
+    <text x="0" y="86" fill="#111111" font-size="82" font-weight="900" letter-spacing="3">JYXxXYXxX</text>
+
+    <!-- Sub-caption tape under title -->
+    <rect x="2" y="114" width="376" height="24" fill="#111111"/>
+    <text x="190" y="130" fill="#f3efe6" font-size="11.5" font-weight="900" text-anchor="middle" letter-spacing="1.8">BREAK  ·  TUNNEL  ·  COMPRESS  ·  REBUILD</text>
+
+    <!-- Tilted Polaroid / ID Sticker on Right -->
+    <g transform="translate(566, 6) rotate(4)">
+      <rect x="6" y="6" width="228" height="122" fill="#111111"/>
+      <rect x="0" y="0" width="228" height="122" fill="#0038ff" stroke="#111111" stroke-width="3"/>
+      <!-- Masking tape on top -->
+      <rect x="70" y="-11" width="88" height="20" fill="#c8ff00" stroke="#111111" stroke-width="2"/>
+      <text x="114" y="34" fill="#ffffff" font-size="12.5" font-weight="900" text-anchor="middle" letter-spacing="1">OPERATOR PORTRAIT</text>
+      <rect x="26" y="45" width="176" height="34" fill="#111111"/>
+      <text x="114" y="68" fill="#c8ff00" font-size="20" font-weight="900" text-anchor="middle" letter-spacing="2">[ EXPUNGED ]</text>
+      <!-- Barcode + Live Beacon -->
+      <g transform="translate(28, 90)" fill="#ffffff">
+        <rect x="0" width="3" height="16"/><rect x="6" width="1.5" height="16"/><rect x="11" width="4" height="16"/><rect x="18" width="2" height="16"/><rect x="24" width="5" height="16"/><rect x="33" width="2" height="16"/><rect x="38" width="3" height="16"/><rect x="45" width="1.5" height="16"/><rect x="50" width="4" height="16"/>
+      </g>
+      <circle cx="102" cy="98" r="4.5" fill="#c8ff00">
+        <animate attributeName="opacity" values="1;0.25;1" dur="2.6s" repeatCount="indefinite"/>
+      </circle>
+      <text x="114" y="102" fill="#ffffff" font-size="11" font-weight="900">127.0.0.1 // LIVE</text>
+    </g>
+  </g>
+
+  <!-- FBI DECLASSIFIED CENSORED MEMORANDUM (WHOAMI) -->
+  <g transform="translate(38, 240)">
+    <rect x="6" y="6" width="804" height="122" fill="#111111"/>
+    <rect x="0" y="0" width="804" height="122" fill="#ffffff" stroke="#111111" stroke-width="3"/>
+    <rect x="8" y="8" width="12" height="106" fill="#ff2a6d"/>
+
+    <text x="34" y="29" fill="#111111" font-size="13.5" font-weight="900" letter-spacing="1">INTERCEPTED_MEMORANDUM // $ whoami</text>
+    <text x="786" y="29" fill="#0038ff" font-size="11.5" font-weight="900" text-anchor="end">DOC_ID: 0x4A5958</text>
+    <line x1="34" y1="38" x2="788" y2="38" stroke="#111111" stroke-width="1.5"/>
+
+    <text x="34" y="63" fill="#111111" font-size="13.5" font-weight="bold">Subject <tspan fill="#0038ff" font-weight="900">JYXxXYXxX</tspan> operates from</text>
+    <!-- Redacted Black Marker Bar 1 with subtle slow scanner glint -->
+    <rect x="292" y="48" width="164" height="19" fill="#111111"/>
+    <rect x="292" y="48" width="24" height="19" fill="#c8ff00" opacity="0.22">
+      <animate attributeName="x" values="292;432;292" dur="9s" repeatCount="indefinite"/>
+    </rect>
+    <text x="466" y="63" fill="#111111" font-size="13.5" font-weight="bold">affiliation</text>
+    <rect x="564" y="48" width="136" height="19" fill="#111111"/>
+    <text x="708" y="63" fill="#111111" font-size="13.5" font-weight="bold">[SEALED],</text>
+
+    <text x="34" y="87" fill="#111111" font-size="13.5" font-weight="bold">building <tspan fill="#ff2a6d" font-weight="900">AI Agent Harnesses</tspan>, <tspan fill="#0038ff" font-weight="900">Session Compression Tunnels</tspan> &amp; <tspan fill="#111111" font-weight="900">Low-Level Systems</tspan>.</text>
+
+    <text x="34" y="110" fill="#111111" font-size="13" font-weight="bold">REAL_NAME:</text>
+    <rect x="122" y="96" width="112" height="18" fill="#111111"/>
+    <text x="252" y="110" fill="#111111" font-size="13" font-weight="bold">BIO: <tspan fill="#ff2a6d" font-weight="900">[ REDACTED ]</tspan>   |   OUTPUT: <tspan fill="#0038ff" font-weight="900">CODE SPEAKS, NOT RESUMES</tspan></text>
+  </g>
+</svg>
