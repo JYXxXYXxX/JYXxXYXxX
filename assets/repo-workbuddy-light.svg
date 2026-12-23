@@ -1,7 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 198 66" width="198" height="66">
-  <rect x="1" y="1" width="196" height="64" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
-  <rect x="12" y="14" width="3.5" height="38" rx="1.8" fill="#38bdf8"/>
-  <text x="25" y="30" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700">workbuddy-bridge</text>
-  <text x="25" y="48" fill="#64748b" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">Context proxy tunnel</text>
-  <text x="184" y="29" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" text-anchor="end">↗</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 198 70" width="198" height="70">
+  <!-- Cyberpunk 2077 Notched Data-Shard Silhouette -->
+  <polygon points="1,1 182,1 197,16 197,69 12,69 1,58" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <polygon points="1,1 12,1 12,58 1,58" fill="#00f0ff"/>
+  <!-- Gold IC Connector Pins on bottom-left edge -->
+  <rect x="20" y="65" width="8" height="4" fill="#ca8a04"/>
+  <rect x="31" y="65" width="8" height="4" fill="#ca8a04"/>
+  <rect x="42" y="65" width="8" height="4" fill="#ca8a04"/>
+  <text x="22" y="17" fill="#00f0ff" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="900" letter-spacing="1">SHARD_01</text>
+  <text x="184" y="19" fill="#00f0ff" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="900" text-anchor="end">↗</text>
+  <text x="22" y="38" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="800">workbuddy-bridge</text>
+  <text x="22" y="55" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.2">Context proxy tunnel</text>
 </svg>

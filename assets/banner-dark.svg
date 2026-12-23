@@ -1,116 +1,150 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" width="880" height="268">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 276" width="880" height="276">
   <defs>
-    <!-- Soft edge-less ambient aurora glows that fade seamlessly to transparent -->
-    <radialGradient id="glowL" cx="22%" cy="46%" r="36%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>
-      <stop offset="55%" stop-color="#6366f1" stop-opacity="0.06"/>
+    <pattern id="cpHazard" width="12" height="12" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="12" fill="#fcee0a"/>
+      <rect x="6" width="6" height="12" fill="#0d1117"/>
+    </pattern>
+    <pattern id="cpGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#00f0ff" stroke-width="0.6" opacity="0.14"/>
+    </pattern>
+    <radialGradient id="cpGlowR" cx="79%" cy="48%" r="34%">
+      <stop offset="0%" stop-color="#ff0055" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#00f0ff" stop-opacity="0.08"/>
       <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glowR" cx="80%" cy="48%" r="30%">
-      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.13"/>
-      <stop offset="55%" stop-color="#a855f7" stop-opacity="0.06"/>
+    <radialGradient id="cpGlowL" cx="25%" cy="45%" r="36%">
+      <stop offset="0%" stop-color="#fcee0a" stop-opacity="0.10"/>
       <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
     </radialGradient>
-
-    <!-- Flowing holographic prism gradient across JYXxXYXxX -->
-    <linearGradient id="prismText" x1="-100%" y1="0%" x2="200%" y2="0%">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="25%" stop-color="#a855f7"/>
-      <stop offset="50%" stop-color="#ff4d6d"/>
-      <stop offset="75%" stop-color="#a3e635"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
-      <animate attributeName="x1" values="-100%;0%;-100%" dur="14s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="100%;200%;100%" dur="14s" repeatCount="indefinite"/>
+    <linearGradient id="visorBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fcee0a" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#fcee0a" stop-opacity="0"/>
     </linearGradient>
-
-    <!-- Reflection vertical fade gradient -->
-    <linearGradient id="reflectGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.0"/>
-      <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.08"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.28"/>
-    </linearGradient>
-
-    <linearGradient id="hairline" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.5"/>
-      <stop offset="50%" stop-color="#a855f7" stop-opacity="0.4"/>
-      <stop offset="100%" stop-color="#ff4d6d" stop-opacity="0.0"/>
-    </linearGradient>
-
-    <!-- Orbital ellipse paths for smooth pure-SVG packet motion -->
-    <path id="orb1" d="M -98,0 A 98,34 0 1,1 98,0 A 98,34 0 1,1 -98,0"/>
-    <path id="orb2" d="M 98,0 A 98,34 0 1,1 -98,0 A 98,34 0 1,1 98,0"/>
-    <path id="orb3" d="M -86,0 A 86,28 0 1,0 86,0 A 86,28 0 1,0 -86,0"/>
+    <clipPath id="visorClip">
+      <polygon points="-52,-14 52,-14 42,6 10,6 0,-2 -10,6 -42,6"/>
+    </clipPath>
+    <!-- Upper & lower horizontal glitch slice clips for JYXxXYXxX -->
+    <clipPath id="glitchTop"><rect x="-10" y="34" width="520" height="44"/></clipPath>
+    <clipPath id="glitchBot"><rect x="-10" y="78" width="520" height="52"/></clipPath>
   </defs>
 
-  <!-- Seamless ambient lighting (transparent edges blend invisibly into GitHub) -->
-  <rect width="880" height="268" fill="url(#glowL)"/>
-  <rect width="880" height="268" fill="url(#glowR)"/>
+  <!-- Seamless ambient lighting + faint cyber grid (melts into #0d1117, no ugly outer box!) -->
+  <rect width="880" height="276" fill="url(#cpGlowL)"/>
+  <rect width="880" height="276" fill="url(#cpGlowR)"/>
+  <rect x="26" y="14" width="828" height="248" fill="url(#cpGrid)" opacity="0.65"/>
 
-  <!-- Fine Swiss Observatory Architectural Arcs -->
-  <g fill="none" stroke="#38bdf8" stroke-width="0.75" opacity="0.14">
-    <circle cx="718" cy="130" r="136" stroke-dasharray="3 7"/>
-    <circle cx="718" cy="130" r="174"/>
-    <line x1="540" y1="130" x2="872" y2="130" stroke-dasharray="2 6"/>
-    <line x1="718" y1="12" x2="718" y2="246" stroke-dasharray="2 6"/>
+  <!-- Sharp Cyberpunk Corner Targeting Brackets -->
+  <g fill="none" stroke="#00f0ff" stroke-width="2">
+    <path d="M 26 38 L 26 14 L 54 14"/>
+    <path d="M 854 38 L 854 14 L 826 14" stroke="#ff0055"/>
+    <path d="M 26 238 L 26 262 L 54 262" stroke="#fcee0a"/>
+    <path d="M 854 238 L 854 262 L 826 262"/>
   </g>
 
-  <!-- LEFT EDITORIAL DISPLAY BLOCK -->
-  <g transform="translate(26, 30)">
-    <!-- Status Glass Pill -->
-    <rect x="0" y="0" width="234" height="26" rx="13" fill="#131926" stroke="#263147" stroke-width="1"/>
-    <circle cx="16" cy="13" r="4" fill="#a3e635">
-      <animate attributeName="opacity" values="1;0.3;1" dur="2.6s" repeatCount="indefinite"/>
-    </circle>
-    <text x="29" y="17" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1">LOCALHOST // 127.0.0.1</text>
+  <!-- ================= LEFT: CYBERPUNK GLITCH-SLICE WORDMARK ================= -->
+  <g transform="translate(42, 26)">
+    <!-- Top Edgerunners Notched Status Bar -->
+    <polygon points="0,0 162,0 172,10 172,22 0,22" fill="#fcee0a"/>
+    <text x="10" y="15" fill="#090b10" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="900" letter-spacing="1.2">NETRUNNER // NC-01</text>
 
-    <rect x="244" y="0" width="136" height="26" rx="13" fill="#131926" stroke="#263147" stroke-width="1"/>
-    <text x="312" y="17" fill="#ff4d6d" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1">[ REDACTED ]</text>
+    <polygon points="182,0 296,0 306,10 306,22 182,22" fill="#0a0e16" stroke="#ff0055" stroke-width="1.3"/>
+    <text x="242" y="15" fill="#ff0055" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="800" text-anchor="middle" letter-spacing="1">ID: [REDACTED]</text>
 
-    <!-- Giant Holographic Palindrome Wordmark -->
-    <text x="0" y="106" fill="url(#prismText)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="70" font-weight="900" letter-spacing="3.5">JYXxXYXxX</text>
+    <rect x="316" y="6" width="96" height="10" fill="url(#cpHazard)" opacity="0.9"/>
 
-    <!-- Mirrored Optical Reflection Echo (celebrating the palindrome symmetry!) -->
-    <g transform="translate(0, 114) scale(1, -0.44)">
-      <text x="0" y="0" fill="url(#reflectGrad)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="70" font-weight="900" letter-spacing="3.5">JYXxXYXxX</text>
+    <!-- RGB Chromatic-Split Glitch-Sliced Wordmark JYXxXYXxX -->
+    <!-- Background Cyan & Crimson ghost layers with subtle 6-second glitch twitch -->
+    <g clip-path="url(#glitchTop)">
+      <text x="-4" y="104" fill="#00f0ff" font-family="'Arial Black', Impact, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="68" font-weight="900" letter-spacing="4" opacity="0.85">JYXxXYXxX
+        <animate attributeName="x" values="-4;-4;3;-6;-4" keyTimes="0;0.88;0.90;0.92;1" dur="6.5s" repeatCount="indefinite"/>
+      </text>
+      <text x="4" y="106" fill="#ff0055" font-family="'Arial Black', Impact, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="68" font-weight="900" letter-spacing="4" opacity="0.85">JYXxXYXxX</text>
+      <text x="0" y="105" fill="#f8fafc" font-family="'Arial Black', Impact, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="68" font-weight="900" letter-spacing="4">JYX<tspan fill="#fcee0a">x</tspan>XYX<tspan fill="#fcee0a">x</tspan>X</text>
+    </g>
+    <g clip-path="url(#glitchBot)">
+      <text x="5" y="105" fill="#ff0055" font-family="'Arial Black', Impact, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="68" font-weight="900" letter-spacing="4" opacity="0.9">JYXxXYXxX
+        <animate attributeName="x" values="5;5;-5;7;5" keyTimes="0;0.88;0.90;0.92;1" dur="6.5s" repeatCount="indefinite"/>
+      </text>
+      <text x="-3" y="104" fill="#00f0ff" font-family="'Arial Black', Impact, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="68" font-weight="900" letter-spacing="4" opacity="0.85">JYXxXYXxX</text>
+      <text x="2" y="105" fill="#f8fafc" font-family="'Arial Black', Impact, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="68" font-weight="900" letter-spacing="4">JYX<tspan fill="#fcee0a">x</tspan>XYX<tspan fill="#fcee0a">x</tspan>X</text>
     </g>
 
-    <!-- Clean Editorial Tagline -->
-    <text x="2" y="166" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="0.3">AI Agent Harness  <tspan fill="#38bdf8">·</tspan>  Session Tunneling  <tspan fill="#ff4d6d">·</tspan>  Systems</text>
-    <text x="2" y="191" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5">Intercept traffic. Compress context. Ship silent tools that speak for themselves.</text>
+    <!-- Razor Neon Katana Slash slicing cleanly across the letters -->
+    <line x1="-6" y1="80" x2="490" y2="75" stroke="#0d1117" stroke-width="3.2"/>
+    <line x1="-6" y1="79.5" x2="490" y2="74.5" stroke="#00f0ff" stroke-width="1.2" opacity="0.9"/>
+
+    <!-- Punk Manifesto Tagline -->
+    <rect x="0" y="128" width="4" height="44" fill="#ff0055"/>
+    <text x="14" y="144" fill="#00f0ff" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="800" letter-spacing="1">AI AGENT HARNESS  //  LOCAL PROXY TUNNEL  //  SYSTEMS</text>
+    <text x="14" y="166" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12">JACK IN. COMPRESS CONTEXT. LEAVE ZERO TRACE ON THE WIRE.</text>
+
+    <!-- Bottom Micro Barcode + Live Telemetry Ticker -->
+    <g transform="translate(0, 192)">
+      <g fill="#fcee0a" opacity="0.85">
+        <rect x="0" width="3" height="16"/><rect x="5" width="1.5" height="16"/><rect x="9" width="4" height="16"/><rect x="16" width="2" height="16"/><rect x="21" width="5" height="16"/><rect x="29" width="2" height="16"/><rect x="34" width="3" height="16"/><rect x="40" width="1.5" height="16"/><rect x="44" width="4" height="16"/>
+      </g>
+      <text x="58" y="13" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" letter-spacing="1.2">ICE_STATUS: <tspan fill="#39d353" font-weight="700">ARMED</tspan>  ·  NODE: <tspan fill="#00f0ff">127.0.0.1</tspan>  ·  <tspan fill="#fcee0a" font-weight="700">1,134 COMMITS</tspan></text>
+    </g>
   </g>
 
-  <!-- RIGHT FLOATING KINETIC PRISM SCULPTURE -->
-  <g transform="translate(718, 128)">
-    <!-- Orbit Ring 1 (Cyan) -->
-    <g transform="rotate(-28)">
-      <ellipse rx="98" ry="34" fill="none" stroke="#38bdf8" stroke-width="1.3" opacity="0.55"/>
-      <circle r="4.5" fill="#38bdf8">
-        <animateMotion dur="11s" repeatCount="indefinite" path="M -98,0 A 98,34 0 1,1 98,0 A 98,34 0 1,1 -98,0"/>
-      </circle>
-    </g>
-    <!-- Orbit Ring 2 (Violet) -->
-    <g transform="rotate(32)">
-      <ellipse rx="98" ry="34" fill="none" stroke="#a855f7" stroke-width="1.3" opacity="0.55"/>
-      <circle r="4.5" fill="#a855f7">
-        <animateMotion dur="14s" repeatCount="indefinite" path="M 98,0 A 98,34 0 1,1 -98,0 A 98,34 0 1,1 98,0"/>
-      </circle>
-    </g>
-    <!-- Orbit Ring 3 (Coral-Lime) -->
-    <g transform="rotate(86)">
-      <ellipse rx="86" ry="28" fill="none" stroke="#ff4d6d" stroke-width="1.1" stroke-dasharray="6 4" opacity="0.5"/>
-      <circle r="4" fill="#a3e635">
-        <animateMotion dur="17s" repeatCount="indefinite" path="M -86,0 A 86,28 0 1,0 86,0 A 86,28 0 1,0 -86,0"/>
-      </circle>
+  <!-- ================= RIGHT: CYBER-VISOR NETRUNNER MASK & GLITCH HUD ================= -->
+  <g transform="translate(716, 138)">
+    <!-- Vertical Katakana / Hex Data Rain Streams in Background -->
+    <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#00f0ff" opacity="0.28">
+      <text x="-112" y="-76">0x4A</text><text x="-112" y="-56">ｱｲｳ</text><text x="-112" y="-36">0x59</text><text x="-112" y="54">ｼﾞｪｲ</text><text x="-112" y="74">0x58</text>
+      <text x="90" y="-68" fill="#ff0055">0xFF</text><text x="90" y="-48" fill="#ff0055">ｶﾀﾅ</text><text x="90" y="46" fill="#fcee0a">SYNC</text><text x="90" y="66" fill="#ff0055">0x00</text>
     </g>
 
-    <!-- Suspended Central Glass Diamond Prism -->
-    <polygon points="0,-38 34,0 0,38 -34,0" fill="#0d1117" stroke="url(#prismText)" stroke-width="2.2"/>
-    <polygon points="0,-24 21,0 0,24 -21,0" fill="none" stroke="#38bdf8" stroke-width="0.9" opacity="0.45"/>
-    <text x="0" y="5" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="800" text-anchor="middle" letter-spacing="2">XYX</text>
+    <!-- Diagonal Neon Katana Slash Backdrop behind Mask -->
+    <polygon points="-96,76 -84,76 92,-88 80,-88" fill="#ff0055" opacity="0.25"/>
+    <line x1="-102" y1="82" x2="96" y2="-92" stroke="#ff0055" stroke-width="2" opacity="0.85"/>
+    <line x1="-90" y1="86" x2="104" y2="-84" stroke="#00f0ff" stroke-width="1.2" opacity="0.65"/>
+
+    <!-- Outer Broken Tactical Hexagon Halo (slow counter-step, sharp industrial) -->
+    <polygon points="0,-96 84,-48 84,48 0,96 -84,48 -84,-48" fill="none" stroke="#00f0ff" stroke-width="1.1" stroke-dasharray="28 16" opacity="0.45"/>
+
+    <!-- RGB Chromatic Shadow Offsets of the Cyber-Oni Netrunner Helmet -->
+    <polygon points="-44,-66 44,-66 64,-24 54,32 24,68 -24,68 -54,32 -64,-24" fill="none" stroke="#ff0055" stroke-width="2" transform="translate(4, 2)" opacity="0.75"/>
+    <polygon points="-44,-66 44,-66 64,-24 54,32 24,68 -24,68 -54,32 -64,-24" fill="none" stroke="#00f0ff" stroke-width="2" transform="translate(-4, -2)" opacity="0.75"/>
+
+    <!-- Cyber-Oni Sharp Horn Fins (Top Left & Right) -->
+    <polygon points="-48,-56 -72,-88 -30,-66" fill="#ff0055" stroke="#f8fafc" stroke-width="1"/>
+    <polygon points="48,-56 72,-88 30,-66" fill="#00f0ff" stroke="#f8fafc" stroke-width="1"/>
+
+    <!-- Main Obsidian Polygonal Cyber-Mask Chassis -->
+    <polygon points="-44,-66 44,-66 64,-24 54,32 24,68 -24,68 -54,32 -64,-24" fill="#0c101a" stroke="#f8fafc" stroke-width="1.8"/>
+
+    <!-- Forehead Neural Jack Plating & Status LEDs -->
+    <polygon points="-24,-66 24,-66 16,-32 -16,-32" fill="#1f2b40" stroke="#00f0ff" stroke-width="1"/>
+    <rect x="-12" y="-54" width="24" height="5" fill="#ff0055"/>
+    <rect x="-8" y="-44" width="16" height="3" fill="#00f0ff"/>
+
+    <!-- Cheek Armor Plates & Mechanical Vent Slits -->
+    <polygon points="-58,-18 -46,24 -22,42 -34,-6" fill="#1f2b40" opacity="0.7"/>
+    <polygon points="58,-18 46,24 22,42 34,-6" fill="#1f2b40" opacity="0.7"/>
+
+    <!-- ICONIC GLOWING CYBER-YELLOW AR VISOR + LIVE SCANNER OPTIC BEAM -->
+    <polygon points="-52,-14 52,-14 42,6 10,6 0,-2 -10,6 -42,6" fill="#fcee0a"/>
+    <!-- Animated white-hot optic sweep inside visor -->
+    <g clip-path="url(#visorClip)">
+      <rect x="-70" y="-16" width="32" height="24" fill="url(#visorBeam)">
+        <animate attributeName="x" values="-70;56;-70" dur="3.4s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+    <!-- Crisp Visor Reticle Markings -->
+    <line x1="-32" y1="-4" x2="-16" y2="-4" stroke="#090b10" stroke-width="1.8"/>
+    <line x1="16" y1="-4" x2="32" y2="-4" stroke="#090b10" stroke-width="1.8"/>
+    <polygon points="-52,-14 52,-14 42,6 10,6 0,-2 -10,6 -42,6" fill="none" stroke="#f8fafc" stroke-width="1.4"/>
+
+    <!-- Cyber Respirator Jaw Grill (Punk Mechanical Teeth/Vents) -->
+    <polygon points="-26,24 26,24 18,54 -18,54" fill="#070a10" stroke="#00f0ff" stroke-width="1.2"/>
+    <line x1="-16" y1="32" x2="16" y2="32" stroke="#ff0055" stroke-width="2"/>
+    <line x1="-14" y1="40" x2="14" y2="40" stroke="#00f0ff" stroke-width="2"/>
+    <line x1="-10" y1="48" x2="10" y2="48" stroke="#fcee0a" stroke-width="2"/>
+
+    <!-- Lower Tag under Mask -->
+    <rect x="-56" y="78" width="112" height="18" fill="#fcee0a"/>
+    <text x="0" y="91" fill="#090b10" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="900" text-anchor="middle" letter-spacing="1.2">ONI // XYX-77</text>
   </g>
-
-  <!-- Bottom Minimal Editorial Rule -->
-  <line x1="26" y1="242" x2="854" y2="242" stroke="url(#hairline)" stroke-width="1.2"/>
-  <text x="26" y="260" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" letter-spacing="1.2">MIRROR_SYMMETRY // PRISM_ARCHIVE</text>
-  <text x="854" y="260" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" text-anchor="end" letter-spacing="1.2">1,134 COMMITS · 365D TELEMETRY</text>
 </svg>
