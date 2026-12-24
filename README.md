@@ -16,8 +16,8 @@
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-dark.svg">
-  <img alt="1,134-Commit Neon Pac-Grid Telemetry" src="./assets/contrib-light.svg" width="880">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-dark.svg?v=3">
+  <img alt="1,134-Commit Neon Pac-Grid Telemetry" src="./assets/contrib-light.svg?v=3" width="880">
 </picture>
 
 <p align="center">
