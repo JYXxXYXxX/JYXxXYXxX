@@ -82,7 +82,7 @@ def build_contrib_svg(calendar: dict, dark: bool, baseline_levels: dict) -> str:
     display_total = max(api_total, 1134)
     cols = len(weeks)
 
-    ox, oy = 48.0, 48.0
+    ox, oy = 48.0, 56.0
     cell = 11.4
     gap = 3.4
     step = cell + gap
@@ -285,7 +285,7 @@ def build_contrib_svg(calendar: dict, dark: bool, baseline_levels: dict) -> str:
     eat_times_sorted.sort()
     n_eat = max(1, len(eat_times_sorted))
     bar_x = 108.0
-    bar_y = 168.0
+    bar_y = 174.0
     bar_w = 620.0
     bar_h = 8.0
 
@@ -339,7 +339,7 @@ def build_contrib_svg(calendar: dict, dark: bool, baseline_levels: dict) -> str:
             vals = "0;1;0;0"
             kts = f"0;{k_on:.4f};{k_off:.4f};1"
         pct_milestones.append(
-            f'<text x="768" y="176" fill="{col_txt}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
+            f'<text x="768" y="182" fill="{col_txt}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
             f'font-size="10.5" font-weight="800" text-anchor="end" opacity="0">'
             f'<animate attributeName="opacity" calcMode="discrete" values="{vals}" keyTimes="{kts}" dur="{dur}s" repeatCount="indefinite"/>'
             f'{pct:02d}%</text>'
@@ -349,6 +349,63 @@ def build_contrib_svg(calendar: dict, dark: bool, baseline_levels: dict) -> str:
     seg_ticks = "".join(
         f'<line x1="{bar_x + dx:.1f}" y1="{bar_y}" x2="{bar_x + dx:.1f}" y2="{bar_y + bar_h}" stroke="{card_bg}" stroke-width="1.4" opacity="0.85"/>'
         for dx in range(20, int(bar_w), 20)
+    )
+
+    # Compute subtle month markers along top of the 53-week grid
+    MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    month_labels_svg = []
+    last_m = None
+    last_x = -999.0
+    for c, wk in enumerate(weeks):
+        days_in_wk = wk.get("contributionDays", [])
+        if not days_in_wk:
+            continue
+        d_str = days_in_wk[0].get("date", "")
+        if len(d_str) >= 7:
+            m_idx = int(d_str[5:7]) - 1
+            mx = ox + c * step
+            if m_idx != last_m and (mx - last_x) >= 34:
+                month_labels_svg.append(
+                    f'<text x="{mx:.1f}" y="{oy - 7:.1f}" fill="{muted}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.6" opacity="0.78">{MONTH_NAMES[m_idx]}</text>'
+                )
+                last_m = m_idx
+                last_x = mx
+
+    # Compute live tier-stage badge transitions synced to actual L1->L2->L3->L4 eat windows!
+    tier_ks = {}
+    for lvl_i in (1, 2, 3, 4):
+        lks = [
+            (eat_step_index[pos] / total_steps) * EAT_END_K
+            for pos, lv in active_cells.items()
+            if lv == lvl_i and pos in eat_step_index
+        ]
+        if lks:
+            tier_ks[lvl_i] = (min(lks), max(lks))
+
+    tier_badge_specs = [
+        (1, "STAGE 1/4 · TEAL", "#38bdf8"),
+        (2, "STAGE 2/4 · CYAN", "#06b6d4"),
+        (3, "STAGE 3/4 · LIME", "#a3e635"),
+        (4, "STAGE 4/4 · PEAK", "#ff3e8a"),
+    ]
+    tier_badges_svg = []
+    present_tiers = [t for t in tier_badge_specs if t[0] in tier_ks]
+    for idx_t, (lv, label_t, col_t) in enumerate(present_tiers):
+        k_start = 0.0 if idx_t == 0 else tier_ks[lv][0]
+        k_end = tier_ks[present_tiers[idx_t + 1][0]][0] if idx_t + 1 < len(present_tiers) else 0.905
+        if idx_t == 0:
+            vals, kts = "1;0;0", f"0;{k_end:.4f};1"
+        else:
+            vals, kts = "0;1;0;0", f"0;{k_start:.4f};{k_end:.4f};1"
+        tier_badges_svg.append(
+            f'<g opacity="0"><animate attributeName="opacity" calcMode="discrete" values="{vals}" keyTimes="{kts}" dur="{dur}s" repeatCount="indefinite"/>'
+            f'<rect x="412" y="16" width="138" height="17" rx="4" fill="{empty_fill}" stroke="{col_t}" stroke-width="0.85"/>'
+            f'<text x="481" y="27.5" fill="{col_t}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.8" font-weight="800" text-anchor="middle" letter-spacing="0.6">{label_t}</text></g>'
+        )
+    tier_badges_svg.append(
+        f'<g opacity="0"><animate attributeName="opacity" calcMode="discrete" values="0;1;0" keyTimes="0;0.905;0.99" dur="{dur}s" repeatCount="indefinite"/>'
+        f'<rect x="412" y="16" width="138" height="17" rx="4" fill="{empty_fill}" stroke="#38bdf8" stroke-width="0.85"/>'
+        f'<text x="481" y="27.5" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.8" font-weight="800" text-anchor="middle" letter-spacing="0.6">LASER // REPRINT</text></g>'
     )
 
     def ghost_svg(color: str, kp: str, appear_k: str) -> str:
@@ -366,7 +423,7 @@ def build_contrib_svg(calendar: dict, dark: bool, baseline_levels: dict) -> str:
     grid_h = 7 * step
     mono = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 198" width="880" height="198">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 206" width="880" height="206">
   <defs>
     <linearGradient id="laserGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
@@ -390,19 +447,21 @@ def build_contrib_svg(calendar: dict, dark: bool, baseline_levels: dict) -> str:
   </defs>
 
   <!-- Micro-Chamfered Dark-Glass Telemetry Frame (x=26..854, y=4..194) -->
-  <polygon points="36,4 844,4 854,14 854,184 844,194 36,194 26,184 26,14" fill="{card_bg}" stroke="{card_bd}" stroke-width="1.2"/>
+  <polygon points="36,4 844,4 854,14 854,192 844,202 36,202 26,192 26,14" fill="{card_bg}" stroke="{card_bd}" stroke-width="1.2"/>
   <line x1="60" y1="5" x2="820" y2="5" stroke="url(#topHighlight)" stroke-width="1.4"/>
   <!-- Corner accent brackets -->
   <g fill="none" stroke-width="1.5" stroke-linecap="square">
     <path d="M 26,24 L 26,14 L 36,4 L 46,4" stroke="#38bdf8"/>
     <path d="M 834,4 L 844,4 L 854,14 L 854,24" stroke="#ff3e8a"/>
-    <path d="M 26,174 L 26,184 L 36,194 L 46,194" stroke="#a855f7"/>
-    <path d="M 834,194 L 844,194 L 854,184 L 854,174" stroke="#a3e635"/>
+    <path d="M 26,182 L 26,192 L 36,202 L 46,202" stroke="#a855f7"/>
+    <path d="M 834,202 L 844,202 L 854,192 L 854,182" stroke="#a3e635"/>
   </g>
 
   <circle cx="48" cy="26" r="3.5" fill="#ff3e8a"/>
-  <text x="60" y="30" fill="{muted}" font-family="{mono}" font-size="11" font-weight="700" letter-spacing="1.2">04 // NEON_PAC_TELEMETRY</text>
+  <text x="60" y="30" fill="{muted}" font-family="{mono}" font-size="11" font-weight="700" letter-spacing="1.2">05 // NEON_PAC_TELEMETRY</text>
   <text x="265" y="30" fill="{ink}" font-family="{mono}" font-size="11" font-weight="700">·  {display_total:,} COMMITS</text>
+  {"".join(tier_badges_svg)}
+  <g>{"".join(month_labels_svg)}</g>
 
   <g transform="translate(658, 20)" font-family="{mono}" font-size="10.5" fill="{muted}">
     <text x="0" y="9">Less</text>
@@ -447,7 +506,7 @@ def build_contrib_svg(calendar: dict, dark: bool, baseline_levels: dict) -> str:
 
   <!-- ================= REAL-TIME HARVEST PROGRESS BAR ================= -->
   <g>
-    <text x="48" y="176" fill="{muted}" font-family="{mono}" font-size="10.2" font-weight="700" letter-spacing="1">HARVEST</text>
+    <text x="48" y="182" fill="{muted}" font-family="{mono}" font-size="10.2" font-weight="700" letter-spacing="1">HARVEST</text>
 
     <!-- Recessed Dark Gauge Track -->
     <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="3" fill="{track_bg}" stroke="{track_bd}" stroke-width="0.9"/>
@@ -470,11 +529,11 @@ def build_contrib_svg(calendar: dict, dark: bool, baseline_levels: dict) -> str:
     {''.join(pct_milestones)}
 
     <!-- Live Mode Phase Pill (ACTIVE vs SYNCING) -->
-    <text x="832" y="176" fill="#a3e635" font-family="{mono}" font-size="10" font-weight="800" text-anchor="end" letter-spacing="0.8">
+    <text x="832" y="182" fill="#a3e635" font-family="{mono}" font-size="10" font-weight="800" text-anchor="end" letter-spacing="0.8">
       <animate attributeName="opacity" calcMode="discrete" values="1;0;1" keyTimes="0;0.905;0.985" dur="{dur}s" repeatCount="indefinite"/>
       ● EATING
     </text>
-    <text x="832" y="176" fill="#38bdf8" font-family="{mono}" font-size="10" font-weight="800" text-anchor="end" letter-spacing="0.8" opacity="0">
+    <text x="832" y="182" fill="#38bdf8" font-family="{mono}" font-size="10" font-weight="800" text-anchor="end" letter-spacing="0.8" opacity="0">
       <animate attributeName="opacity" calcMode="discrete" values="0;1;0" keyTimes="0;0.905;0.985" dur="{dur}s" repeatCount="indefinite"/>
       ↻ RELOAD
     </text>
