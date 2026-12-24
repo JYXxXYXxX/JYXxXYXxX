@@ -4,6 +4,8 @@ Generates JYXxXYXxX's Cyber-Prism Neon-Aurora 1,134+-commit interactive Pac-Grid
 (assets/contrib-dark.svg & assets/contrib-light.svg) with a real-time synchronized
 segmented neon harvest progress bar and live percentage readout.
 """
+from collections import deque
+import heapq
 import json
 import math
 import os
@@ -84,7 +86,7 @@ def build_contrib_svg(calendar: dict, dark: bool, baseline_levels: dict) -> str:
     cell = 11.4
     gap = 3.4
     step = cell + gap
-    dur = 30.0
+    dur = 36.0
     EAT_END_K = 0.87
 
     card_bg = "#111622" if dark else "#f8fafc"
@@ -119,10 +121,65 @@ def build_contrib_svg(calendar: dict, dark: bool, baseline_levels: dict) -> str:
     def cell_center(c, r):
         return ox + c * step + cell / 2.0, oy + r * step + cell / 2.0
 
-    unvisited = set(active_cells.keys())
-    if unvisited:
-        first_c = min(c for c, _ in unvisited)
-        start_r = min(r for c, r in unvisited if c == first_c)
+    # --------------------------------------------------------------------------
+    # STRICT TIER-BY-TIER OBSTACLE-AVOIDING PATHFINDING (L1 -> L2 -> L3 -> L4)
+    # Eats lightest cells first, dodging darker/higher-tier cells until their turn!
+    # --------------------------------------------------------------------------
+    def find_path(start, target, blocked):
+        """Shortest grid path avoiding blocked higher-tier cells (fallback: min crossings)."""
+        # Fast unweighted BFS avoiding blocked cells
+        q = deque([start])
+        prev = {start: None}
+        while q:
+            u = q.popleft()
+            if u == target:
+                path = []
+                while u is not None:
+                    path.append(u)
+                    u = prev[u]
+                return list(reversed(path))[1:]
+            uc, ur = u
+            for nc, nr in ((uc + 1, ur), (uc - 1, ur), (uc, ur + 1), (uc, ur - 1)):
+                if 0 <= nc < cols and 0 <= nr < 7 and (nc, nr) not in prev:
+                    if (nc, nr) not in blocked or (nc, nr) == target:
+                        prev[(nc, nr)] = u
+                        q.append((nc, nr))
+
+        # Fallback Dijkstra if target is completely walled in by higher-tier cells
+        pq = [(0, 0, start)]
+        best = {start: (0, 0)}
+        prev = {start: None}
+        while pq:
+            cross, dist, u = heapq.heappop(pq)
+            if u == target:
+                path = []
+                while u is not None:
+                    path.append(u)
+                    u = prev[u]
+                return list(reversed(path))[1:]
+            if (cross, dist) > best.get(u, (10**9, 10**9)):
+                continue
+            uc, ur = u
+            for nc, nr in ((uc + 1, ur), (uc - 1, ur), (uc, ur + 1), (uc, ur - 1)):
+                if 0 <= nc < cols and 0 <= nr < 7:
+                    v = (nc, nr)
+                    ncross = cross + (1 if (v in blocked and v != target) else 0)
+                    cand = (ncross, dist + 1)
+                    if cand < best.get(v, (10**9, 10**9)):
+                        best[v] = cand
+                        prev[v] = u
+                        heapq.heappush(pq, (ncross, dist + 1, v))
+        return []
+
+    tier_buckets = {1: set(), 2: set(), 3: set(), 4: set()}
+    for pos, lvl in active_cells.items():
+        tier_buckets[lvl].add(pos)
+
+    # Start near the leftmost Level-1 cell (or earliest active cell)
+    first_tier = next((t for t in (1, 2, 3, 4) if tier_buckets[t]), None)
+    if first_tier is not None:
+        first_c = min(c for c, _ in tier_buckets[first_tier])
+        start_r = min(r for c, r in tier_buckets[first_tier] if c == first_c)
         cur = (max(0, first_c - 2), start_r)
     else:
         cur = (0, 3)
@@ -130,35 +187,29 @@ def build_contrib_svg(calendar: dict, dark: bool, baseline_levels: dict) -> str:
     expanded_cells = [cur]
     eat_step_index = {}
 
-    while unvisited:
-        nxt = min(
-            unvisited,
-            key=lambda p: (abs(p[0] - cur[0]) + abs(p[1] - cur[1])) + max(0, p[0] - cur[0]) * 0.35,
-        )
-        unvisited.remove(nxt)
-        c0, r0 = cur
-        c1, r1 = nxt
-        if c0 != c1:
-            dc = 1 if c1 > c0 else -1
-            while c0 != c1:
-                c0 += dc
-                expanded_cells.append((c0, r0))
-                if (c0, r0) in unvisited:
-                    unvisited.remove((c0, r0))
-                if (c0, r0) in active_cells and (c0, r0) not in eat_step_index:
-                    eat_step_index[(c0, r0)] = len(expanded_cells) - 1
-        if r0 != r1:
-            dr = 1 if r1 > r0 else -1
-            while r0 != r1:
-                r0 += dr
-                expanded_cells.append((c0, r0))
-                if (c0, r0) in unvisited:
-                    unvisited.remove((c0, r0))
-                if (c0, r0) in active_cells and (c0, r0) not in eat_step_index:
-                    eat_step_index[(c0, r0)] = len(expanded_cells) - 1
-        if nxt in active_cells and nxt not in eat_step_index:
-            eat_step_index[nxt] = len(expanded_cells) - 1
-        cur = nxt
+    for tier in (1, 2, 3, 4):
+        remaining_in_tier = set(tier_buckets[tier])
+        # Higher tiers remain untouched obstacles until their own stage!
+        higher_obstacles = set()
+        for ht in range(tier + 1, 5):
+            higher_obstacles |= tier_buckets[ht]
+
+        while remaining_in_tier:
+            # Pick nearest unvisited cell in current tier (slight L->R flow)
+            nxt = min(
+                remaining_in_tier,
+                key=lambda p: (abs(p[0] - cur[0]) + abs(p[1] - cur[1])) + max(0, p[0] - cur[0]) * 0.25,
+            )
+            step_path = find_path(cur, nxt, higher_obstacles)
+            for cell_pos in step_path:
+                expanded_cells.append(cell_pos)
+                if cell_pos in remaining_in_tier:
+                    remaining_in_tier.remove(cell_pos)
+                    eat_step_index[cell_pos] = len(expanded_cells) - 1
+            if nxt in remaining_in_tier:
+                remaining_in_tier.remove(nxt)
+                eat_step_index[nxt] = len(expanded_cells) - 1
+            cur = nxt
 
     total_steps = max(1, len(expanded_cells) - 1)
 
