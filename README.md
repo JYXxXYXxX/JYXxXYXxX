@@ -6,8 +6,8 @@
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-dark.svg">
-  <img alt="Operator Profile, Live Proxy Bus, Focus Matrix" src="./assets/bento-light.svg" width="880">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-dark.svg?v=5">
+  <img alt="Operator Profile, Live Proxy Bus, Focus Matrix" src="./assets/bento-light.svg?v=5" width="880">
 </picture>
 
 <picture>

@@ -1,104 +1,182 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 154" width="880" height="154">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 168" width="880" height="168">
   <defs>
-    <linearGradient id="censorBar" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ff4d6d" stop-opacity="0.22"/>
-      <stop offset="50%" stop-color="#a855f7" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#ff4d6d" stop-opacity="0.22"/>
+    <linearGradient id="fpScan" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff4d6d" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ff4d6d" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ff4d6d" stop-opacity="0"/>
     </linearGradient>
+    <linearGradient id="radarFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#a855f7" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#ff4d6d" stop-opacity="0.24"/>
+    </linearGradient>
+    <linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0"/>
+    </linearGradient>
+    <radialGradient id="corePulse" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#111622" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="fpClip"><rect x="16" y="42" width="76" height="90" rx="6"/></clipPath>
   </defs>
 
-  <!-- CARD 1: OPERATOR (x=26..292, w=266) -->
+  <!-- ======================================================================
+       CARD 1: BIOMETRIC ENCRYPTED KEYCARD (x=26..292, w=266, h=156)
+       ====================================================================== -->
   <g transform="translate(26, 6)">
-    <polygon points="9,0 257,0 266,9 266,133 257,142 9,142 0,133 0,9" fill="#111622" stroke="#222a3a" stroke-width="1.15"/>
+    <polygon points="9,0 257,0 266,9 266,147 257,156 9,156 0,147 0,9" fill="#111622" stroke="#222a3a" stroke-width="1.15"/>
     
     <g fill="none" stroke-width="1.5" stroke-linecap="square">
       <path d="M 0,17 L 0,9 L 9,0 L 17,0" stroke="#38bdf8"/>
-      <path d="M 249,0 L 257,0 L 266,9 L 266,17" stroke="#222a3a"/>
-      <path d="M 0,125 L 0,133 L 9,142 L 17,142" stroke="#222a3a"/>
-      <path d="M 249,142 L 257,142 L 266,133 L 266,125" stroke="#38bdf8"/>
+      <path d="M 249,0 L 257,0 L 266,9 L 266,17" stroke="#ff4d6d"/>
+      <path d="M 0,139 L 0,147 L 9,156 L 17,156" stroke="#a855f7"/>
+      <path d="M 249,156 L 257,156 L 266,147 L 266,139" stroke="#38bdf8"/>
     </g>
-    <circle cx="20" cy="24" r="3.2" fill="#38bdf8"/>
-    <text x="32" y="28" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.2">01 // OPERATOR</text>
+    <circle cx="20" cy="22" r="3.2" fill="#38bdf8"/>
+    <text x="32" y="26" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" font-weight="700" letter-spacing="1.2">01 // BIO_KEYCARD</text>
+    <text x="248" y="26" fill="#ff4d6d" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="800" text-anchor="end">SEALED</text>
 
-    <text x="18" y="57" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.2">HANDLE</text>
-    <text x="248" y="57" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" text-anchor="end">JYXxXYXxX</text>
+    <!-- Left Biometric Fingerprint Scanner Chamber -->
+    <rect x="16" y="42" width="76" height="90" rx="6" fill="#0a0e17" stroke="#222a3a" stroke-width="1"/>
+    <g clip-path="url(#fpClip)">
+      <!-- Stylized Cyber Fingerprint Concentric Ridges -->
+      <g transform="translate(54, 87)" fill="none" stroke-width="1.4" stroke-linecap="round">
+        <path d="M -22,-8 A 24,28 0 0,1 22,-8" stroke="#38bdf8" opacity="0.45"/>
+        <path d="M -17,-12 A 19,23 0 0,1 18,-6" stroke="#a855f7" opacity="0.65"/>
+        <path d="M -13,18 A 16,22 0 0,1 -13,-10 A 14,17 0 0,1 14,-6 A 16,22 0 0,1 11,19" stroke="#38bdf8" opacity="0.78"/>
+        <path d="M -8,22 A 10,16 0 0,1 -8,-8 A 9,11 0 0,1 9,-4 A 12,18 0 0,1 4,22" stroke="#a855f7" opacity="0.88"/>
+        <path d="M -3,23 C -4,10 -5,0 0,-6 C 5,-2 3,12 -1,24" stroke="#38bdf8" opacity="0.95"/>
+        <path d="M -21,4 A 24,26 0 0,0 -12,24" stroke="#a855f7" opacity="0.45"/>
+        <path d="M 21,2 A 24,26 0 0,1 13,23" stroke="#38bdf8" opacity="0.45"/>
+      </g>
+      <!-- Live Laser Scanline sweeping vertically across fingerprint -->
+      <rect x="16" y="44" width="76" height="16" fill="url(#fpScan)">
+        <animate attributeName="y" values="38;120;38" dur="4.4s" repeatCount="indefinite"/>
+      </rect>
+      <line x1="18" y1="52" x2="90" y2="52" stroke="#ff4d6d" stroke-width="1.3">
+        <animate attributeName="y1" values="46;128;46" dur="4.4s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="46;128;46" dur="4.4s" repeatCount="indefinite"/>
+      </line>
+    </g>
 
-    <text x="18" y="83" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.2">ENTITY</text>
-    <polygon points="152,70 244,70 248,74 248,84 244,88 152,88 148,84 148,74" fill="url(#censorBar)" stroke="#ff4d6d" stroke-width="0.9"/>
-    <text x="198" y="82.5" fill="#ff4d6d" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.2" font-weight="800" text-anchor="middle">[ REDACTED ]</text>
+    <!-- Right Encrypted Agent Metadata -->
+    <g transform="translate(104, 41)" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace">
+      <text x="0" y="9" fill="#475569" font-size="8.6" letter-spacing="0.8">CALLSIGN</text>
+      <text x="0" y="23" fill="#f0f6fc" font-size="13.2" font-weight="800" letter-spacing="0.8">JYXxXYXxX</text>
 
-    <text x="18" y="108" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.2">ORIGIN</text>
-    <text x="248" y="108" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.2" font-weight="600" text-anchor="end">127.0.0.1 :: LOCAL</text>
+      <text x="0" y="39" fill="#475569" font-size="8.6" letter-spacing="0.8">CLEARANCE</text>
+      <polygon points="4,44 140,44 144,48 144,57 140,61 4,61 0,57 0,48" fill="#0a0e17" stroke="#ff4d6d" stroke-width="0.9"/>
+      <text x="72" y="55.5" fill="#ff4d6d" font-size="9.2" font-weight="800" text-anchor="middle" letter-spacing="1">[ ID: REDACTED ]</text>
 
-    <text x="18" y="130" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" opacity="0.85">"Signal shipped. Noise muted."</text>
+      <text x="0" y="75" fill="#7d8590" font-size="9.2">NODE  <tspan fill="#38bdf8" font-weight="700">127.0.0.1</tspan></text>
+      <text x="0" y="88" fill="#7d8590" font-size="9.2">RING  <tspan fill="#a3e635" font-weight="700">0 // ACTIVE</tspan></text>
+    </g>
+
+    <!-- Micro Cyber Barcode along bottom -->
+    <g transform="translate(16, 139)" fill="#475569" opacity="0.55">
+      <rect x="0" width="2" height="7"/><rect x="4" width="4" height="7"/><rect x="10" width="1.5" height="7"/><rect x="14" width="3" height="7"/><rect x="19" width="5" height="7"/><rect x="26" width="2" height="7"/><rect x="30" width="3" height="7"/><rect x="36" width="1.5" height="7"/><rect x="40" width="4" height="7"/><rect x="47" width="2" height="7"/><rect x="52" width="3" height="7"/><rect x="58" width="4" height="7"/><rect x="65" width="2" height="7"/>
+    </g>
+    <text x="248" y="146" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.5" text-anchor="end">KEY // 0x4A5958</text>
   </g>
 
-  <!-- CARD 2: TUNNEL_BUS (x=307..573, w=266) -->
+  <!-- ======================================================================
+       CARD 2: SPINNING COMPRESSION REACTOR & 3-WAY FIBER PROXY (x=307..573)
+       ====================================================================== -->
   <g transform="translate(307, 6)">
-    <polygon points="9,0 257,0 266,9 266,133 257,142 9,142 0,133 0,9" fill="#111622" stroke="#222a3a" stroke-width="1.15"/>
+    <polygon points="9,0 257,0 266,9 266,147 257,156 9,156 0,147 0,9" fill="#111622" stroke="#222a3a" stroke-width="1.15"/>
     
     <g fill="none" stroke-width="1.5" stroke-linecap="square">
       <path d="M 0,17 L 0,9 L 9,0 L 17,0" stroke="#a855f7"/>
-      <path d="M 249,0 L 257,0 L 266,9 L 266,17" stroke="#222a3a"/>
-      <path d="M 0,125 L 0,133 L 9,142 L 17,142" stroke="#222a3a"/>
-      <path d="M 249,142 L 257,142 L 266,133 L 266,125" stroke="#a855f7"/>
+      <path d="M 249,0 L 257,0 L 266,9 L 266,17" stroke="#a3e635"/>
+      <path d="M 0,139 L 0,147 L 9,156 L 17,156" stroke="#38bdf8"/>
+      <path d="M 249,156 L 257,156 L 266,147 L 266,139" stroke="#a855f7"/>
     </g>
-    <circle cx="20" cy="24" r="3.2" fill="#a855f7"/>
-    <text x="32" y="28" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.2">02 // TUNNEL_BUS</text>
-    <text x="248" y="28" fill="#a3e635" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.2" font-weight="700" text-anchor="end">● LIVE</text>
+    <circle cx="20" cy="22" r="3.2" fill="#a855f7"/>
+    <text x="32" y="26" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" font-weight="700" letter-spacing="1.2">02 // NEURAL_PROXY</text>
+    <text x="248" y="26" fill="#a3e635" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="800" text-anchor="end">● 3-WAY</text>
 
-    <line x1="56" y1="74" x2="210" y2="74" stroke="#263248" stroke-width="2.2"/>
-    <line x1="56" y1="84" x2="210" y2="84" stroke="#263248" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <!-- Soft reactor halo -->
+    <circle cx="128" cy="88" r="34" fill="url(#corePulse)"/>
 
-    <circle cy="74" r="3.4" fill="#38bdf8">
-      <animate attributeName="cx" values="56;210" dur="3.4s" repeatCount="indefinite"/>
-    </circle>
-    <circle cy="84" r="3.0" fill="#a3e635">
-      <animate attributeName="cx" values="210;56" dur="4.2s" repeatCount="indefinite"/>
-    </circle>
+    <!-- Curved Fiber-Optic Traces -->
+    <path d="M 48,88 L 106,88" fill="none" stroke="#38bdf8" stroke-width="1.6" opacity="0.4"/>
+    <path d="M 150,88 C 174,88 176,56 202,56" fill="none" stroke="#38bdf8" stroke-width="1.4" opacity="0.45"/>
+    <path d="M 150,88 L 202,88" fill="none" stroke="#a855f7" stroke-width="1.4" opacity="0.45"/>
+    <path d="M 150,88 C 174,88 176,120 202,120" fill="none" stroke="#ff4d6d" stroke-width="1.4" opacity="0.45"/>
 
-    <polygon points="19,61 69,61 74,66 74,92 69,97 19,97 14,92 14,66" fill="#0d1117" stroke="#38bdf8" stroke-width="1.25"/>
-    <text x="44" y="83" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="middle">AGENT</text>
+    <!-- Animated Glowing Fiber Packets streaming into Reactor & fanning out! -->
+    <circle r="3" fill="#38bdf8"><animateMotion dur="2.2s" repeatCount="indefinite" path="M 48,88 L 106,88"/></circle>
+    <circle r="2.6" fill="#38bdf8"><animateMotion dur="2.6s" begin="0.3s" repeatCount="indefinite" path="M 150,88 C 174,88 176,56 202,56"/></circle>
+    <circle r="2.6" fill="#a3e635"><animateMotion dur="2.2s" begin="0.8s" repeatCount="indefinite" path="M 150,88 L 202,88"/></circle>
+    <circle r="2.6" fill="#ff4d6d"><animateMotion dur="2.8s" begin="1.3s" repeatCount="indefinite" path="M 150,88 C 174,88 176,120 202,120"/></circle>
 
-    <polygon points="103,57 163,57 169,63 169,95 163,101 103,101 97,95 97,63" fill="#0d1117" stroke="#a855f7" stroke-width="1.4"/>
-    <text x="133" y="77" fill="#a855f7" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="800" text-anchor="middle">PROXY</text>
-    <text x="133" y="91" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9" text-anchor="middle">COMPRESS</text>
+    <!-- Left Input Node: AGENT -->
+    <polygon points="19,71 53,71 58,76 58,100 53,105 19,105 14,100 14,76" fill="#0a0e17" stroke="#38bdf8" stroke-width="1.3"/>
+    <text x="36" y="86" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="800" text-anchor="middle">DSH</text>
+    <text x="36" y="98" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="7.8" font-weight="700" text-anchor="middle">CLI</text>
 
-    <polygon points="197,61 247,61 252,66 252,92 247,97 197,97 192,92 192,66" fill="#0d1117" stroke="#ff4d6d" stroke-width="1.25"/>
-    <text x="222" y="83" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="middle">MODEL</text>
+    <!-- Center Dual-Ring Rotating Compression Reactor Core (cx=128, cy=88) -->
+    <g transform="translate(128, 88)">
+      <circle r="24" fill="#0a0e17" stroke="#222a3a" stroke-width="1"/>
+      <circle r="22" fill="none" stroke="#a855f7" stroke-width="1.6" stroke-dasharray="16 8 4 8">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="10s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="16" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="10 6">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="7s" repeatCount="indefinite"/>
+      </circle>
+      <text y="-1" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.2" font-weight="900" text-anchor="middle">BILI</text>
+      <text y="8.5" fill="#a3e635" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="7" font-weight="700" text-anchor="middle">ZIP</text>
+    </g>
 
-    <text x="133" y="126" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.4" text-anchor="middle">Session-attributed LLM routing</text>
+    <!-- Right 3 Real Model Endpoints -->
+    <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.8" font-weight="800">
+      <polygon points="200,44 248,44 252,48 252,64 248,68 200,68 196,64 196,48" fill="#0a0e17" stroke="#38bdf8" stroke-width="1.1"/>
+      <text x="224" y="59" fill="#f0f6fc" text-anchor="middle">DOUBAO</text>
+
+      <polygon points="200,76 248,76 252,80 252,96 248,100 200,100 196,96 196,80" fill="#0a0e17" stroke="#a3e635" stroke-width="1.1"/>
+      <text x="224" y="91" fill="#f0f6fc" text-anchor="middle">TRAE</text>
+
+      <polygon points="200,108 248,108 252,112 252,128 248,132 200,132 196,128 196,112" fill="#0a0e17" stroke="#ff4d6d" stroke-width="1.1"/>
+      <text x="224" y="123" fill="#f0f6fc" text-anchor="middle">QODER</text>
+    </g>
+
+    <text x="133" y="146" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.8" text-anchor="middle">CTX COMPRESSION // MULTI-POOL</text>
   </g>
 
-  <!-- CARD 3: FOCUS_MATRIX (x=588..854, w=266) -->
+  <!-- ======================================================================
+       CARD 3: LIVE SWEEPING 6-AXIS CAPABILITY RADAR (x=588..854, w=266)
+       ====================================================================== -->
   <g transform="translate(588, 6)">
-    <polygon points="9,0 257,0 266,9 266,133 257,142 9,142 0,133 0,9" fill="#111622" stroke="#222a3a" stroke-width="1.15"/>
+    <polygon points="9,0 257,0 266,9 266,147 257,156 9,156 0,147 0,9" fill="#111622" stroke="#222a3a" stroke-width="1.15"/>
     
     <g fill="none" stroke-width="1.5" stroke-linecap="square">
       <path d="M 0,17 L 0,9 L 9,0 L 17,0" stroke="#a3e635"/>
-      <path d="M 249,0 L 257,0 L 266,9 L 266,17" stroke="#222a3a"/>
-      <path d="M 0,125 L 0,133 L 9,142 L 17,142" stroke="#222a3a"/>
-      <path d="M 249,142 L 257,142 L 266,133 L 266,125" stroke="#ff4d6d"/>
+      <path d="M 249,0 L 257,0 L 266,9 L 266,17" stroke="#38bdf8"/>
+      <path d="M 0,139 L 0,147 L 9,156 L 17,156" stroke="#ff4d6d"/>
+      <path d="M 249,156 L 257,156 L 266,147 L 266,139" stroke="#a3e635"/>
     </g>
-    <circle cx="20" cy="24" r="3.2" fill="#a3e635"/>
-    <text x="32" y="28" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.2">03 // FOCUS_MATRIX</text>
+    <circle cx="20" cy="22" r="3.2" fill="#a3e635"/>
+    <text x="32" y="26" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" font-weight="700" letter-spacing="1.2">03 // SKILL_RADAR</text>
+    <text x="248" y="26" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="800" text-anchor="end">6-AXIS</text>
 
-    <g transform="translate(16, 44)" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600">
-      <polygon points="5,0 108,0 113,5 113,31 108,36 5,36 0,31 0,5" fill="#182032" stroke="#222a3a"/>
-      <rect x="0" y="7" width="2.8" height="22" fill="#38bdf8"/>
-      <text x="16" y="22" fill="#e6edf3">AI Harness</text>
+    <!-- Hexagonal Radar Grid & Spokes -->
+    <polygon points="133.0,55.0 167.6,75.0 167.6,115.0 133.0,135.0 98.4,115.0 98.4,75.0" fill="none" stroke="#38bdf8" stroke-width="0.75" opacity="0.42"/><polygon points="133.0,67.8 156.6,81.4 156.6,108.6 133.0,122.2 109.4,108.6 109.4,81.4" fill="none" stroke="#38bdf8" stroke-width="0.75" opacity="0.28"/><polygon points="133.0,80.6 145.5,87.8 145.5,102.2 133.0,109.4 120.5,102.2 120.5,87.8" fill="none" stroke="#38bdf8" stroke-width="0.75" opacity="0.2"/>
+    <line x1="133.0" y1="95.0" x2="133.0" y2="55.0" stroke="#222a3a" stroke-width="0.8"/><line x1="133.0" y1="95.0" x2="167.6" y2="75.0" stroke="#222a3a" stroke-width="0.8"/><line x1="133.0" y1="95.0" x2="167.6" y2="115.0" stroke="#222a3a" stroke-width="0.8"/><line x1="133.0" y1="95.0" x2="133.0" y2="135.0" stroke="#222a3a" stroke-width="0.8"/><line x1="133.0" y1="95.0" x2="98.4" y2="115.0" stroke="#222a3a" stroke-width="0.8"/><line x1="133.0" y1="95.0" x2="98.4" y2="75.0" stroke="#222a3a" stroke-width="0.8"/>
 
-      <polygon points="126,0 229,0 234,5 234,31 229,36 126,36 121,31 121,5" fill="#182032" stroke="#222a3a"/>
-      <rect x="121" y="7" width="2.8" height="22" fill="#a855f7"/>
-      <text x="137" y="22" fill="#e6edf3">Proxy Lab</text>
-
-      <polygon points="5,46 108,46 113,51 113,77 108,82 5,82 0,77 0,51" fill="#182032" stroke="#222a3a"/>
-      <rect x="0" y="53" width="2.8" height="22" fill="#a3e635"/>
-      <text x="16" y="68" fill="#e6edf3">Context</text>
-
-      <polygon points="126,46 229,46 234,51 234,77 229,82 126,82 121,77 121,51" fill="#182032" stroke="#222a3a"/>
-      <rect x="121" y="53" width="2.8" height="22" fill="#ff4d6d"/>
-      <text x="137" y="68" fill="#e6edf3">Systems</text>
+    <!-- Rotating Translucent Radar Sweep Beam -->
+    <g>
+      <path d="M 133.0,95.0 L 133.0,55.0 A 40.0,40.0 0 0,1 162.7,68.2 Z" fill="url(#sweepGrad)"/>
+      <line x1="133.0" y1="95.0" x2="162.7" y2="68.2" stroke="#38bdf8" stroke-width="1.2" opacity="0.75"/>
+      <animateTransform attributeName="transform" type="rotate" from="0 133.0 95.0" to="360 133.0 95.0" dur="7.5s" repeatCount="indefinite"/>
     </g>
+
+    <!-- Glowing Skill Manifold Polygon + Vertices -->
+    <polygon points="133.0,56.6 165.6,76.2 164.2,113.0 133.0,129.4 100.8,113.6 105.3,79.0" fill="url(#radarFill)" stroke="#38bdf8" stroke-width="1.4" opacity="0.95"/>
+    <circle cx="133.0" cy="56.6" r="2.6" fill="#38bdf8"/><circle cx="165.6" cy="76.2" r="2.6" fill="#a855f7"/><circle cx="164.2" cy="113.0" r="2.6" fill="#a3e635"/><circle cx="133.0" cy="129.4" r="2.6" fill="#ff4d6d"/><circle cx="100.8" cy="113.6" r="2.6" fill="#38bdf8"/><circle cx="105.3" cy="79.0" r="2.6" fill="#a855f7"/>
+    <circle cx="133.0" cy="95.0" r="2.2" fill="#f0f6fc"/>
+
+    <!-- 6 Crisp Axis Labels -->
+    <text x="133.0" y="45.0" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" text-anchor="middle">HARNESS</text><text x="177.6" y="73.0" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" text-anchor="start">PROXY</text><text x="177.6" y="121.0" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" text-anchor="start">CONTEXT</text><text x="133.0" y="149.0" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" text-anchor="middle">SYSTEMS</text><text x="88.4" y="121.0" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" text-anchor="end">AGENTS</text><text x="88.4" y="73.0" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" text-anchor="end">BLE/IOT</text>
   </g>
 </svg>
