@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
-  <img alt="JYXxXYXxX — Mirror Prism Archive" src="./assets/banner-light.svg" width="880">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg?v=4">
+  <img alt="JYXxXYXxX — Mirror Prism Archive" src="./assets/banner-light.svg?v=4" width="880">
 </picture>
 
 <picture>
