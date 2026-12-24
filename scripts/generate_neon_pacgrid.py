@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-Generates JYXxXYXxX's Cyber-Prism Neon-Aurora 1,134-commit interactive Pac-Grid SVGs
-(assets/contrib-dark.svg & assets/contrib-light.svg).
+Generates JYXxXYXxX's Cyber-Prism Neon-Aurora 1,134+-commit interactive Pac-Grid SVGs
+(assets/contrib-dark.svg & assets/contrib-light.svg) with a real-time synchronized
+segmented neon harvest progress bar and live percentage readout.
 """
 import json
 import math
@@ -18,7 +19,8 @@ LEVEL_MAP = {
     "FOURTH_QUARTILE": 4,
 }
 
-BASELINE_LEVELS = json.loads('{"2026-03-26":1,"2026-04-07":1,"2026-05-07":1,"2026-05-08":1,"2026-05-09":1,"2026-05-11":1,"2026-05-12":1,"2026-05-14":1,"2026-05-15":1,"2026-05-18":1,"2026-05-19":1,"2026-05-20":1,"2026-05-21":1,"2026-05-22":1,"2026-05-23":1,"2026-05-25":1,"2026-05-26":1,"2026-06-02":1,"2026-06-03":1,"2026-06-04":1,"2026-06-05":2,"2026-06-06":3,"2026-06-08":2,"2026-06-09":2,"2026-06-10":2,"2026-06-11":2,"2026-06-12":3,"2026-06-13":1,"2026-06-16":1,"2026-07-09":1,"2026-07-13":1,"2026-07-14":1,"2026-07-15":1,"2026-07-17":1,"2026-07-22":1,"2026-07-23":1,"2026-07-24":1,"2026-07-25":1,"2026-07-27":1,"2026-07-28":1,"2026-07-29":1,"2026-07-30":1,"2026-07-31":2,"2026-08-01":1,"2026-08-02":1,"2026-08-03":1,"2026-08-04":1,"2026-08-05":2,"2026-08-06":1,"2026-08-07":1,"2026-08-08":1,"2026-08-09":1,"2026-08-10":1,"2026-08-11":1,"2026-08-12":1,"2026-08-13":1,"2026-08-14":1,"2026-08-17":1,"2026-08-18":1,"2026-08-19":4,"2026-08-20":4,"2026-08-21":3,"2026-08-24":2,"2026-08-25":2,"2026-08-26":1,"2026-08-27":1,"2026-08-28":1,"2026-08-29":1,"2026-08-31":1,"2026-09-01":1,"2026-09-02":1,"2026-09-03":1,"2026-09-06":1,"2026-09-08":1,"2026-09-10":1,"2026-09-11":1,"2026-09-12":1,"2026-09-16":1,"2026-09-17":1,"2026-09-18":1,"2026-09-19":1,"2026-09-20":1,"2026-10-05":1,"2026-10-06":1,"2026-10-08":1,"2026-10-11":1,"2026-10-15":1,"2026-10-16":1,"2026-10-18":1,"2026-10-19":1,"2026-10-20":1,"2026-10-21":1,"2026-10-26":1,"2026-10-27":1,"2026-10-28":1,"2026-10-29":1,"2026-10-30":1,"2026-11-12":2,"2026-11-15":1,"2026-11-21":1,"2026-11-23":1,"2026-11-28":1,"2026-12-01":1,"2026-12-02":2,"2026-12-03":1,"2026-12-04":1,"2026-12-05":4,"2026-12-07":2,"2026-12-08":1,"2026-12-10":1,"2026-12-23":1}')
+# Preserve date-keyed baseline (loaded from existing script or inline snapshot)
+BASELINE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "baseline_dates.json")
 
 QUERY = """
 query($login: String!) {
@@ -39,6 +41,13 @@ query($login: String!) {
   }
 }
 """
+
+
+def load_baseline() -> dict:
+    if os.path.exists(BASELINE_PATH):
+        with open(BASELINE_PATH, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return {}
 
 
 def fetch_calendar(username: str) -> dict:
@@ -65,13 +74,13 @@ def fetch_calendar(username: str) -> dict:
     return data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
 
 
-def build_contrib_svg(calendar: dict, dark: bool) -> str:
+def build_contrib_svg(calendar: dict, dark: bool, baseline_levels: dict) -> str:
     weeks = calendar.get("weeks", [])[-53:]
     api_total = int(calendar.get("totalContributions", 0))
     display_total = max(api_total, 1134)
     cols = len(weeks)
 
-    ox, oy = 48.0, 50.0
+    ox, oy = 48.0, 48.0
     cell = 11.4
     gap = 3.4
     step = cell + gap
@@ -84,9 +93,10 @@ def build_contrib_svg(calendar: dict, dark: bool) -> str:
     ink = "#e6edf3" if dark else "#0f172a"
     empty_fill = "#182030" if dark else "#e9eef5"
     empty_stroke = "#1f2a3f" if dark else "#dce3ec"
+    track_bg = "#161d2d" if dark else "#e2e8f0"
+    track_bd = "#25314a" if dark else "#cbd5e1"
     mouth_cut = card_bg
 
-    # Exact beloved PRISM Cyber-Aurora Palette (Teal -> Cyan -> Acid Lime -> Hot Coral)
     aurora_scale = (
         {1: "#114b5f", 2: "#06b6d4", 3: "#a3e635", 4: "#ff3e8a"}
         if dark
@@ -101,7 +111,7 @@ def build_contrib_svg(calendar: dict, dark: bool) -> str:
             r = int(day.get("weekday", 0))
             d_str = day.get("date", "")
             api_lvl = LEVEL_MAP.get(day.get("contributionLevel", "NONE"), 0)
-            lvl = max(api_lvl, int(BASELINE_LEVELS.get(d_str, 0)))
+            lvl = max(api_lvl, int(baseline_levels.get(d_str, 0)))
             valid_days.add((c, r))
             if lvl > 0:
                 active_cells[(c, r)] = lvl
@@ -188,12 +198,14 @@ def build_contrib_svg(calendar: dict, dark: bool) -> str:
 
     active_rects = []
     sparks = []
+    eat_times_sorted = []
     for (c, r), lvl in sorted(active_cells.items()):
         x, y = ox + c * step, oy + r * step
         cx, cy = cell_center(c, r)
         fill = aurora_scale[lvl]
         step_idx = eat_step_index.get((c, r), total_steps)
         k_eat = (step_idx / total_steps) * EAT_END_K
+        eat_times_sorted.append(k_eat)
         k_pre = max(0.0001, k_eat - 0.0025)
         k_gone = min(0.895, k_eat + 0.0015)
         k_laser = 0.905 + (c / max(1, cols - 1)) * 0.075
@@ -216,6 +228,78 @@ def build_contrib_svg(calendar: dict, dark: bool) -> str:
                 f'</circle>'
             )
 
+    # --------------------------------------------------------------------------
+    # REAL-TIME SYNCHRONIZED PROGRESS BAR (tracks actual eaten blocks!)
+    # --------------------------------------------------------------------------
+    eat_times_sorted.sort()
+    n_eat = max(1, len(eat_times_sorted))
+    bar_x = 108.0
+    bar_y = 168.0
+    bar_w = 620.0
+    bar_h = 8.0
+
+    # Sample ~28 monotonically increasing keyTimes from actual eaten block milestones
+    pb_kt = [0.0]
+    pb_w = [0.0]
+    pb_tip = [bar_x]
+    sample_count = min(28, n_eat)
+    for s in range(1, sample_count + 1):
+        idx = int(round((s / sample_count) * (n_eat - 1)))
+        k_val = eat_times_sorted[idx]
+        frac = (idx + 1) / n_eat
+        if k_val > pb_kt[-1] + 0.004:
+            pb_kt.append(k_val)
+            w_cur = bar_w * frac
+            pb_w.append(w_cur)
+            pb_tip.append(bar_x + w_cur)
+
+    # Hold 100% until laser starts at 0.905, then smoothly drain back to 0% by 0.980!
+    if pb_kt[-1] < 0.895:
+        pb_kt.append(0.905)
+        pb_w.append(bar_w)
+        pb_tip.append(bar_x + bar_w)
+    pb_kt.extend([0.980, 1.0])
+    pb_w.extend([0.0, 0.0])
+    pb_tip.extend([bar_x, bar_x])
+
+    pb_kt_str = ";".join(f"{k:.4f}" for k in pb_kt)
+    pb_w_str = ";".join(f"{w:.1f}" for w in pb_w)
+    pb_tip_str = ";".join(f"{x:.1f}" for x in pb_tip)
+
+    # Discrete live percentage readout synced to actual 10% eaten milestones (0% -> 100%)
+    pct_milestones = []
+    pct_labels = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
+    milestone_ks = [0.0]
+    for p in pct_labels[1:]:
+        idx = min(n_eat - 1, max(0, int(round((p / 100.0) * n_eat)) - 1))
+        k_val = eat_times_sorted[idx]
+        if k_val <= milestone_ks[-1]:
+            k_val = min(0.895, milestone_ks[-1] + 0.005)
+        milestone_ks.append(k_val)
+
+    for i, pct in enumerate(pct_labels):
+        k_on = milestone_ks[i]
+        k_off = milestone_ks[i + 1] if i + 1 < len(pct_labels) else 0.905
+        col_txt = "#a3e635" if pct == 100 else ("#38bdf8" if pct >= 50 else muted)
+        if i == 0:
+            vals = "1;0;0"
+            kts = f"0;{k_off:.4f};1"
+        else:
+            vals = "0;1;0;0"
+            kts = f"0;{k_on:.4f};{k_off:.4f};1"
+        pct_milestones.append(
+            f'<text x="768" y="176" fill="{col_txt}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
+            f'font-size="10.5" font-weight="800" text-anchor="end" opacity="0">'
+            f'<animate attributeName="opacity" calcMode="discrete" values="{vals}" keyTimes="{kts}" dur="{dur}s" repeatCount="indefinite"/>'
+            f'{pct:02d}%</text>'
+        )
+
+    # Subtle segmented gauge dividers across the 602px bar (every 20px)
+    seg_ticks = "".join(
+        f'<line x1="{bar_x + dx:.1f}" y1="{bar_y}" x2="{bar_x + dx:.1f}" y2="{bar_y + bar_h}" stroke="{card_bg}" stroke-width="1.4" opacity="0.85"/>'
+        for dx in range(20, int(bar_w), 20)
+    )
+
     def ghost_svg(color: str, kp: str, appear_k: str) -> str:
         return f"""
   <g>
@@ -231,7 +315,7 @@ def build_contrib_svg(calendar: dict, dark: bool) -> str:
     grid_h = 7 * step
     mono = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 176" width="880" height="176">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 198" width="880" height="198">
   <defs>
     <linearGradient id="laserGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
@@ -243,24 +327,33 @@ def build_contrib_svg(calendar: dict, dark: bool) -> str:
       <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.4"/>
       <stop offset="100%" stop-color="#ff3e8a" stop-opacity="0"/>
     </linearGradient>
+    <linearGradient id="progGrad" gradientUnits="userSpaceOnUse" x1="{bar_x}" y1="0" x2="{bar_x + bar_w}" y2="0">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="38%" stop-color="#a855f7"/>
+      <stop offset="72%" stop-color="#a3e635"/>
+      <stop offset="100%" stop-color="#ff3e8a"/>
+    </linearGradient>
+    <clipPath id="barClip">
+      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="3"/>
+    </clipPath>
   </defs>
 
-  <!-- Micro-Chamfered Dark-Glass Telemetry Frame matching Bento strip (x=26..854) -->
-  <polygon points="36,4 844,4 854,14 854,162 844,172 36,172 26,162 26,14" fill="{card_bg}" stroke="{card_bd}" stroke-width="1.2"/>
+  <!-- Micro-Chamfered Dark-Glass Telemetry Frame (x=26..854, y=4..194) -->
+  <polygon points="36,4 844,4 854,14 854,184 844,194 36,194 26,184 26,14" fill="{card_bg}" stroke="{card_bd}" stroke-width="1.2"/>
   <line x1="60" y1="5" x2="820" y2="5" stroke="url(#topHighlight)" stroke-width="1.4"/>
   <!-- Corner accent brackets -->
   <g fill="none" stroke-width="1.5" stroke-linecap="square">
     <path d="M 26,24 L 26,14 L 36,4 L 46,4" stroke="#38bdf8"/>
     <path d="M 834,4 L 844,4 L 854,14 L 854,24" stroke="#ff3e8a"/>
-    <path d="M 26,152 L 26,162 L 36,172 L 46,172" stroke="#a855f7"/>
-    <path d="M 834,172 L 844,172 L 854,162 L 854,152" stroke="#a3e635"/>
+    <path d="M 26,174 L 26,184 L 36,194 L 46,194" stroke="#a855f7"/>
+    <path d="M 834,194 L 844,194 L 854,184 L 854,174" stroke="#a3e635"/>
   </g>
 
-  <circle cx="48" cy="27" r="3.5" fill="#ff3e8a"/>
-  <text x="60" y="31" fill="{muted}" font-family="{mono}" font-size="11" font-weight="700" letter-spacing="1.2">04 // NEON_PAC_TELEMETRY</text>
-  <text x="265" y="31" fill="{ink}" font-family="{mono}" font-size="11" font-weight="700">·  {display_total:,} COMMITS</text>
+  <circle cx="48" cy="26" r="3.5" fill="#ff3e8a"/>
+  <text x="60" y="30" fill="{muted}" font-family="{mono}" font-size="11" font-weight="700" letter-spacing="1.2">04 // NEON_PAC_TELEMETRY</text>
+  <text x="265" y="30" fill="{ink}" font-family="{mono}" font-size="11" font-weight="700">·  {display_total:,} COMMITS</text>
 
-  <g transform="translate(658, 21)" font-family="{mono}" font-size="10.5" fill="{muted}">
+  <g transform="translate(658, 20)" font-family="{mono}" font-size="10.5" fill="{muted}">
     <text x="0" y="9">Less</text>
     <rect x="34" y="0" width="10" height="10" rx="2.2" fill="{empty_fill}" stroke="{empty_stroke}" stroke-width="0.6"/>
     <rect x="48" y="0" width="10" height="10" rx="2.2" fill="{aurora_scale[1]}"/>
@@ -274,6 +367,7 @@ def build_contrib_svg(calendar: dict, dark: bool) -> str:
   <g>{''.join(active_rects)}</g>
   <g>{''.join(sparks)}</g>
 
+  <!-- Arcade Gold Pac-Man -->
   <g>
     <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;{EAT_END_K:.2f};0.895;0.988;1" dur="{dur}s" repeatCount="indefinite"/>
     <circle r="7.4" fill="#FACC15"/>
@@ -288,6 +382,7 @@ def build_contrib_svg(calendar: dict, dark: bool) -> str:
   {ghost_svg("#38BDF8", kp_g2, "0.040")}
   {ghost_svg("#C084FC", kp_g3, "0.060")}
 
+  <!-- Holographic Laser Respawn Sweep -->
   <g opacity="0">
     <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.898;0.905;0.980;0.992" dur="{dur}s" repeatCount="indefinite"/>
     <g>
@@ -298,17 +393,53 @@ def build_contrib_svg(calendar: dict, dark: bool) -> str:
         keyTimes="0; 0.905; 0.980; 1" dur="{dur}s" repeatCount="indefinite"/>
     </g>
   </g>
+
+  <!-- ================= REAL-TIME HARVEST PROGRESS BAR ================= -->
+  <g>
+    <text x="48" y="176" fill="{muted}" font-family="{mono}" font-size="10.2" font-weight="700" letter-spacing="1">HARVEST</text>
+
+    <!-- Recessed Dark Gauge Track -->
+    <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="3" fill="{track_bg}" stroke="{track_bd}" stroke-width="0.9"/>
+
+    <!-- Animated Neon Aurora Progress Fill + Segmented Ticks -->
+    <g clip-path="url(#barClip)">
+      <rect x="{bar_x}" y="{bar_y}" width="0" height="{bar_h}" fill="url(#progGrad)">
+        <animate attributeName="width" values="{pb_w_str}" keyTimes="{pb_kt_str}" dur="{dur}s" repeatCount="indefinite"/>
+      </rect>
+      {seg_ticks}
+    </g>
+
+    <!-- Glowing Leading Head Cursor riding front tip of bar -->
+    <rect x="{bar_x}" y="{bar_y - 1.5}" width="3" height="{bar_h + 3}" rx="1.5" fill="#ffffff">
+      <animate attributeName="x" values="{pb_tip_str}" keyTimes="{pb_kt_str}" dur="{dur}s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.01;0.90;0.98;1" dur="{dur}s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Live Discrete Percentage Counter (00% -> 100%) -->
+    {''.join(pct_milestones)}
+
+    <!-- Live Mode Phase Pill (ACTIVE vs SYNCING) -->
+    <text x="832" y="176" fill="#a3e635" font-family="{mono}" font-size="10" font-weight="800" text-anchor="end" letter-spacing="0.8">
+      <animate attributeName="opacity" calcMode="discrete" values="1;0;1" keyTimes="0;0.905;0.985" dur="{dur}s" repeatCount="indefinite"/>
+      ● EATING
+    </text>
+    <text x="832" y="176" fill="#38bdf8" font-family="{mono}" font-size="10" font-weight="800" text-anchor="end" letter-spacing="0.8" opacity="0">
+      <animate attributeName="opacity" calcMode="discrete" values="0;1;0" keyTimes="0;0.905;0.985" dur="{dur}s" repeatCount="indefinite"/>
+      ↻ RELOAD
+    </text>
+  </g>
 </svg>
 """
 
 
 def main():
     username = os.environ.get("GITHUB_REPOSITORY_OWNER", "JYXxXYXxX")
+    baseline = load_baseline()
     cal = fetch_calendar(username)
     assets_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
     os.makedirs(assets_dir, exist_ok=True)
     for dark, fn in ((True, "contrib-dark.svg"), (False, "contrib-light.svg")):
-        svg = build_contrib_svg(cal, dark=dark)
+        svg = build_contrib_svg(cal, dark=dark, baseline_levels=baseline)
         ET.fromstring(svg.encode("utf-8"))
         out_p = os.path.join(assets_dir, fn)
         with open(out_p, "w", encoding="utf-8") as f:
