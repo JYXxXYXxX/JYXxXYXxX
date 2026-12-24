@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generates JYXxXYXxX's Cyber-Prism Neon-Aurora 1,134+-commit interactive Pac-Grid SVGs
-(assets/contrib-dark.svg & assets/contrib-light.svg) with a real-time synchronized
+(assets/telemetry-dark.svg & assets/telemetry-light.svg) with a real-time synchronized
 segmented neon harvest progress bar and live percentage readout.
 """
 from collections import deque
@@ -548,7 +548,7 @@ def main():
     cal = fetch_calendar(username)
     assets_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
     os.makedirs(assets_dir, exist_ok=True)
-    for dark, fn in ((True, "contrib-dark.svg"), (False, "contrib-light.svg")):
+    for dark, fn in ((True, "telemetry-dark.svg"), (False, "telemetry-light.svg")):
         svg = build_contrib_svg(cal, dark=dark, baseline_levels=baseline)
         ET.fromstring(svg.encode("utf-8"))
         out_p = os.path.join(assets_dir, fn)
