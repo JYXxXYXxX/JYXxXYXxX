@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 34" width="880" height="34">
+  <defs>
+    <linearGradient id="sfL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="sfR" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff4d6d" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ff4d6d" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <line x1="26" y1="17" x2="215" y2="17" stroke="url(#sfL)" stroke-width="1.2"/>
+  <line x1="665" y1="17" x2="854" y2="17" stroke="url(#sfR)" stroke-width="1.2"/>
+  <circle cx="230" cy="17" r="2.6" fill="#a3e635">
+    <animate attributeName="opacity" values="1;0.25;1" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="440" y="20.5" fill="#64748b" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" text-anchor="middle" letter-spacing="1.4">JYXxXYXxX  <tspan fill="#38bdf8">//</tspan>  PURE SVG ENGINE  <tspan fill="#a855f7">·</tspan>  ZERO JS  <tspan fill="#ff4d6d">·</tspan>  AUTO-SYNCED DAILY</text>
+  <circle cx="650" cy="17" r="2.6" fill="#38bdf8">
+    <animate attributeName="opacity" values="0.25;1;0.25" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
+</svg>

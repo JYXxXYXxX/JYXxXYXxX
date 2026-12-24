@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 198 90" width="198" height="90">
+  <defs>
+    <linearGradient id="shTop_01" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <polygon points="9,1 189,1 197,9 197,81 189,89 9,89 1,81 1,9" fill="#111622" stroke="#222a3a" stroke-width="1.15"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="square">
+    <path d="M 1,17 L 1,9 L 9,1 L 17,1"/>
+    <path d="M 181,89 L 189,89 L 197,81 L 197,73"/>
+  </g>
+  <line x1="20" y1="2" x2="145" y2="2" stroke="url(#shTop_01)" stroke-width="1.3"/>
+
+  <!-- Micro Glyph Badge + Shard ID -->
+  <rect x="13" y="10" width="20" height="20" rx="4" fill="#0a0e17" stroke="#222a3a" stroke-width="0.9"/>
+  <g transform="translate(16, 13)"><path d="M 1,9 L 4,9 L 6,3 L 8,11 L 10,5 L 13,5" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="40" y="23.5" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="800" letter-spacing="0.9">SHARD // 01</text>
+  <text x="184" y="23" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="900" text-anchor="end">↗</text>
+
+  <!-- Repo Title & Description -->
+  <text x="14" y="45" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.2" font-weight="800">workbuddy-bridge</text>
+  <text x="14" y="59.5" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.8">Context proxy tunnel</text>
+
+  <!-- Bottom Micro-Equalizer + Tag -->
+  <line x1="14" y1="65.5" x2="184" y2="65.5" stroke="#222a3a" stroke-width="0.8"/>
+  <rect x="16" y="75" width="4.5" height="4" rx="1.2" fill="#38bdf8" opacity="0.88"><animate attributeName="height" values="4;10;4" dur="2.20s" begin="0.0s" repeatCount="indefinite"/><animate attributeName="y" values="75;69;75" dur="2.20s" begin="0.0s" repeatCount="indefinite"/></rect><rect x="24" y="70" width="4.5" height="9" rx="1.2" fill="#38bdf8" opacity="0.88"><animate attributeName="height" values="9;4;9" dur="2.55s" begin="0.0s" repeatCount="indefinite"/><animate attributeName="y" values="70;75;70" dur="2.55s" begin="0.0s" repeatCount="indefinite"/></rect><rect x="32" y="74" width="4.5" height="5" rx="1.2" fill="#38bdf8" opacity="0.88"><animate attributeName="height" values="5;11;5" dur="2.90s" begin="0.0s" repeatCount="indefinite"/><animate attributeName="y" values="74;68;74" dur="2.90s" begin="0.0s" repeatCount="indefinite"/></rect><rect x="40" y="69" width="4.5" height="10" rx="1.2" fill="#38bdf8" opacity="0.88"><animate attributeName="height" values="10;5;10" dur="3.25s" begin="0.0s" repeatCount="indefinite"/><animate attributeName="y" values="69;74;69" dur="3.25s" begin="0.0s" repeatCount="indefinite"/></rect><rect x="48" y="73" width="4.5" height="6" rx="1.2" fill="#38bdf8" opacity="0.88"><animate attributeName="height" values="6;9;6" dur="3.60s" begin="0.0s" repeatCount="indefinite"/><animate attributeName="y" values="73;70;73" dur="3.60s" begin="0.0s" repeatCount="indefinite"/></rect><rect x="56" y="71" width="4.5" height="8" rx="1.2" fill="#38bdf8" opacity="0.88"><animate attributeName="height" values="8;3;8" dur="3.95s" begin="0.0s" repeatCount="indefinite"/><animate attributeName="y" values="71;76;71" dur="3.95s" begin="0.0s" repeatCount="indefinite"/></rect>
+  <text x="184" y="79" fill="#64748b" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" font-weight="800" text-anchor="end">BRIDGE · JS</text>
+</svg>

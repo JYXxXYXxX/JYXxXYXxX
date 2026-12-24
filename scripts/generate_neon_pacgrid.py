@@ -82,15 +82,20 @@ def build_contrib_svg(calendar: dict, dark: bool, baseline_levels: dict) -> str:
     display_total = max(api_total, 1134)
     cols = len(weeks)
 
-    ox, oy = 48.0, 56.0
-    cell = 11.4
+    ox, oy = 58.0, 56.0
+    cell = 11.2
     gap = 3.4
     step = cell + gap
     dur = 36.0
     EAT_END_K = 0.87
 
     card_bg = "#111622" if dark else "#f8fafc"
-    card_bd = "#222a3a" if dark else "#e2e8f0"
+    card_bd = "#222a3a" if dark else "#cbd5e1"
+    c_cyan = "#38bdf8" if dark else "#0284c7"
+    c_lime = "#a3e635" if dark else "#4d7c0f"
+    c_coral = "#ff3e8a" if dark else "#e11d48"
+    c_violet = "#a855f7" if dark else "#7c3aed"
+    pac_stroke = "none" if dark else "#b45309"
     muted = "#7d8590" if dark else "#64748b"
     ink = "#e6edf3" if dark else "#0f172a"
     empty_fill = "#182030" if dark else "#e9eef5"
@@ -331,7 +336,7 @@ def build_contrib_svg(calendar: dict, dark: bool, baseline_levels: dict) -> str:
     for i, pct in enumerate(pct_labels):
         k_on = milestone_ks[i]
         k_off = milestone_ks[i + 1] if i + 1 < len(pct_labels) else 0.905
-        col_txt = "#a3e635" if pct == 100 else ("#38bdf8" if pct >= 50 else muted)
+        col_txt = c_lime if pct == 100 else (c_cyan if pct >= 50 else muted)
         if i == 0:
             vals = "1;0;0"
             kts = f"0;{k_off:.4f};1"
@@ -383,10 +388,10 @@ def build_contrib_svg(calendar: dict, dark: bool, baseline_levels: dict) -> str:
             tier_ks[lvl_i] = (min(lks), max(lks))
 
     tier_badge_specs = [
-        (1, "STAGE 1/4 · TEAL", "#38bdf8"),
-        (2, "STAGE 2/4 · CYAN", "#06b6d4"),
-        (3, "STAGE 3/4 · LIME", "#a3e635"),
-        (4, "STAGE 4/4 · PEAK", "#ff3e8a"),
+        (1, "STAGE 1/4 · TEAL", c_cyan),
+        (2, "STAGE 2/4 · CYAN", "#06b6d4" if dark else "#0284c7"),
+        (3, "STAGE 3/4 · LIME", c_lime),
+        (4, "STAGE 4/4 · PEAK", c_coral),
     ]
     tier_badges_svg = []
     present_tiers = [t for t in tier_badge_specs if t[0] in tier_ks]
@@ -462,6 +467,11 @@ def build_contrib_svg(calendar: dict, dark: bool, baseline_levels: dict) -> str:
   <text x="265" y="30" fill="{ink}" font-family="{mono}" font-size="11" font-weight="700">·  {display_total:,} COMMITS</text>
   {"".join(tier_badges_svg)}
   <g>{"".join(month_labels_svg)}</g>
+  <g font-family="{mono}" font-size="8.2" fill="{muted}" opacity="0.72" text-anchor="end">
+    <text x="{ox - 7:.1f}" y="{oy + 1*step + 9:.1f}">Mon</text>
+    <text x="{ox - 7:.1f}" y="{oy + 3*step + 9:.1f}">Wed</text>
+    <text x="{ox - 7:.1f}" y="{oy + 5*step + 9:.1f}">Fri</text>
+  </g>
 
   <g transform="translate(658, 20)" font-family="{mono}" font-size="10.5" fill="{muted}">
     <text x="0" y="9">Less</text>
@@ -480,7 +490,7 @@ def build_contrib_svg(calendar: dict, dark: bool, baseline_levels: dict) -> str:
   <!-- Arcade Gold Pac-Man -->
   <g>
     <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;{EAT_END_K:.2f};0.895;0.988;1" dur="{dur}s" repeatCount="indefinite"/>
-    <circle r="7.4" fill="#FACC15"/>
+    <circle r="7.4" fill="#FACC15" stroke="{pac_stroke}" stroke-width="1"/>
     <polygon points="0,0 8.5,-5.2 8.5,5.2" fill="{mouth_cut}">
       <animate attributeName="points" values="0,0 8.5,-5.5 8.5,5.5; 0,0 8.5,-0.5 8.5,0.5; 0,0 8.5,-5.5 8.5,5.5" dur="0.34s" repeatCount="indefinite"/>
     </polygon>
@@ -529,11 +539,11 @@ def build_contrib_svg(calendar: dict, dark: bool, baseline_levels: dict) -> str:
     {''.join(pct_milestones)}
 
     <!-- Live Mode Phase Pill (ACTIVE vs SYNCING) -->
-    <text x="832" y="182" fill="#a3e635" font-family="{mono}" font-size="10" font-weight="800" text-anchor="end" letter-spacing="0.8">
+    <text x="832" y="182" fill="{c_lime}" font-family="{mono}" font-size="10" font-weight="800" text-anchor="end" letter-spacing="0.8">
       <animate attributeName="opacity" calcMode="discrete" values="1;0;1" keyTimes="0;0.905;0.985" dur="{dur}s" repeatCount="indefinite"/>
       ● EATING
     </text>
-    <text x="832" y="182" fill="#38bdf8" font-family="{mono}" font-size="10" font-weight="800" text-anchor="end" letter-spacing="0.8" opacity="0">
+    <text x="832" y="182" fill="{c_cyan}" font-family="{mono}" font-size="10" font-weight="800" text-anchor="end" letter-spacing="0.8" opacity="0">
       <animate attributeName="opacity" calcMode="discrete" values="0;1;0" keyTimes="0;0.905;0.985" dur="{dur}s" repeatCount="indefinite"/>
       ↻ RELOAD
     </text>
@@ -548,7 +558,7 @@ def main():
     cal = fetch_calendar(username)
     assets_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
     os.makedirs(assets_dir, exist_ok=True)
-    for dark, fn in ((True, "telemetry-dark.svg"), (False, "telemetry-light.svg")):
+    for dark, fn in ((True, "telemetry-v2-dark.svg"), (False, "telemetry-v2-light.svg")):
         svg = build_contrib_svg(cal, dark=dark, baseline_levels=baseline)
         ET.fromstring(svg.encode("utf-8"))
         out_p = os.path.join(assets_dir, fn)

@@ -28,10 +28,10 @@ jobs:
 
       - name: Commit updated telemetry SVGs
         run: |
-          if [ -n "$(git status --porcelain assets/telemetry-dark.svg assets/telemetry-light.svg)" ]; then
+          if [ -n "$(git status --porcelain assets/telemetry-v2-dark.svg assets/telemetry-v2-light.svg)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add assets/telemetry-dark.svg assets/telemetry-light.svg
+            git add assets/telemetry-v2-dark.svg assets/telemetry-v2-light.svg
             git commit -m "chore(telemetry): refresh neon pac-grid"
             git push
           fi
